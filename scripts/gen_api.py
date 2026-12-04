@@ -420,14 +420,14 @@ def main():
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>moonmcp — API reference</title>'
             '<meta name="description" content="The complete public API of moonmcp, a Model Context Protocol server framework for MoonBit.">'
-            '<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">'
+            '<link rel="icon" href="assets/logo.svg" type="image/svg+xml">'
             '<link rel="preconnect" href="https://fonts.googleapis.com">'
             '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">'
             '<link rel="stylesheet" href="assets/tavern.css"></head><body>')
 
     nav = ('<nav class="nav"><a class="brand" href="index.html">'
-           '<svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="#D4B87A" stroke-width="1.1"><circle cx="16" cy="16" r="11"/><ellipse cx="16" cy="16" rx="11" ry="4.4"/><ellipse cx="16" cy="16" rx="4.4" ry="11"/></g><circle cx="16" cy="16" r="3.4" fill="#FFF8E8"/></svg>'
+           '<svg class="glyph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32.00 5.00L55.38 18.50L55.38 45.50L32.00 59.00L8.62 45.50L8.62 18.50Z" fill="none" stroke="#C98A4B" stroke-width="4" stroke-linejoin="round"/><path d="M32.00 20.00L42.39 26.00L32 32L21.61 26.00Z" fill="#EFC08A"/><path d="M42.39 26.00L42.39 38.00L32.00 44.00L32 32Z" fill="#C98A4B"/><path d="M32.00 44.00L21.61 38.00L21.61 26.00L32 32Z" fill="#8a5a2c"/><g stroke="#C98A4B" stroke-width="2.6" stroke-linecap="round"><path d="M42.39 26.00L55.38 18.50"/><path d="M32.00 44.00L32.00 59.00"/><path d="M21.61 26.00L8.62 18.50"/></g></svg>'
            'moonmcp</a><div class="links">'
            '<a href="index.html">Home</a><a href="guide.html">Guide</a>'
            '<a href="api.html" class="active">API</a><a href="showcase.html">Showcase</a>'
