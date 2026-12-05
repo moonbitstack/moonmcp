@@ -6,6 +6,7 @@ import {
   "moonbitstack/moonmcp/types",
   "moonbitstack/moonmcp/server",
   "moonbitlang/core/json",
+  "moonbitlang/core/set",
   "moonbitlang/async",
 }
 
@@ -18,3 +19,14 @@ import {
   "moonbitlang/async",
   "moonbitlang/async/aqueue",
 } for "test"
+
+// Work around upstream moonc v1.0.0-rc1 + moonbitlang/async@0.22.11 wasm-gc scheduler global type mismatch.
+
+warnings = "-unused_package"
+
+options(
+  targets: {
+    "answers_test.mbt": [ "native", "wasm", "js" ],
+    "client_test.mbt": [ "native", "wasm", "js" ],
+  },
+)

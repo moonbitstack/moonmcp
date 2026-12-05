@@ -126,7 +126,7 @@ async fn read_body(receive : @moonasgi.Receive) -> Bytes {
   while true {
     match receive() {
       HttpRequest(body~, more_body~) => {
-        out.write_bytes(body)
+        out.write_bytesview(body)
         if !more_body {
           break
         }

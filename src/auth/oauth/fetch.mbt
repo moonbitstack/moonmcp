@@ -86,7 +86,7 @@ async fn read_body(client : @net.Client) -> String raise @auth.Refused {
       e => raise @auth.Refused(message="the reply stopped early: \{e}")
     }
     guard chunk is Some(chunk) else { break }
-    out.write_bytes(chunk)
+    out.write_bytesview(chunk)
   }
   @utf8.decode_lossy(out.to_bytes()[:])
 }

@@ -250,18 +250,51 @@ pub async fn Client::discover(self : Client) -> Map[String, Json] {
 }
 
 ///|
-/// The tools the server offers.
-pub async fn Client::list_tools(self : Client) -> Array[@types.Tool] {
-  let result = self.request(@types.method_tools_list)
-  match result.get("tools") {
-    Some(Array(tools)) => tools.map(tool => @json.from_json(tool))
-    _ =>
+/// Every page of a list: asks again with each `nextCursor` until the server
+/// gives none. A cursor that comes back twice is refused, since following it
+/// would never end.
+async fn Client::pages(
+  self : Client,
+  operation : String,
+  key : String,
+) -> Array[Json] {
+  let items = []
+  let seen : @set.Set[String] = @set.Set([])
+  let mut cursor : String? = None
+  while true {
+    let params : Map[String, Json] = match cursor {
+      Some(at) => { "cursor": Json::string(at) }
+      None => Map([])
+    }
+    let result = self.request(operation, params~)
+    guard result.get(key) is Some(Array(page)) else {
       raise Refused(
         code=@types.invalid_params,
-        message="tools/list carried no tools",
+        message="\{operation} carried no \{key}",
         data=None,
       )
+    }
+    items.append(page)
+    guard result.get("nextCursor") is Some(String(next)) else { break }
+    if seen.contains(next) {
+      raise Refused(
+        code=@types.invalid_params,
+        message="\{operation} gave the cursor \{next} twice",
+        data=None,
+      )
+    }
+    seen.insert(next)
+    cursor = Some(next)
   }
+  items
+}
+
+///|
+/// The tools the server offers, every page of them.
+pub async fn Client::list_tools(self : Client) -> Array[@types.Tool] {
+  self
+  .pages(@types.method_tools_list, "tools")
+  .map(tool => @json.from_json(tool))
 }
 
 ///|
@@ -284,19 +317,11 @@ pub async fn Client::call_tool(
 }
 
 ///|
-/// The resources the server offers.
+/// The resources the server offers, every page of them.
 pub async fn Client::list_resources(self : Client) -> Array[@types.Resource] {
-  let result = self.request(@types.method_resources_list)
-  match result.get("resources") {
-    Some(Array(resources)) =>
-      resources.map(resource => @json.from_json(resource))
-    _ =>
-      raise Refused(
-        code=@types.invalid_params,
-        message="resources/list carried no resources",
-        data=None,
-      )
-  }
+  self
+  .pages(@types.method_resources_list, "resources")
+  .map(resource => @json.from_json(resource))
 }
 
 ///|
@@ -312,18 +337,11 @@ pub async fn Client::read_resource(
 }
 
 ///|
-/// The prompts the server offers.
+/// The prompts the server offers, every page of them.
 pub async fn Client::list_prompts(self : Client) -> Array[@types.Prompt] {
-  let result = self.request(@types.method_prompts_list)
-  match result.get("prompts") {
-    Some(Array(prompts)) => prompts.map(prompt => @json.from_json(prompt))
-    _ =>
-      raise Refused(
-        code=@types.invalid_params,
-        message="prompts/list carried no prompts",
-        data=None,
-      )
-  }
+  self
+  .pages(@types.method_prompts_list, "prompts")
+  .map(prompt => @json.from_json(prompt))
 }
 
 ///|

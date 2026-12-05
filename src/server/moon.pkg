@@ -55,3 +55,16 @@ import {
 // unused.
 
 warnings = "-29"
+
+// Work around upstream moonc v1.0.0-rc1 + moonbitlang/async@0.22.11 wasm-gc scheduler global type mismatch.
+
+options(
+  targets: {
+    "auth_test.mbt": [ "native", "wasm", "js" ],
+    "docs_page_test.mbt": [ "native", "wasm", "js" ],
+    "extension_test.mbt": [ "native", "wasm", "js" ],
+    "legacy_test.mbt": [ "native", "wasm", "js" ],
+    "server_test.mbt": [ "native", "wasm", "js" ],
+    "stream_test.mbt": [ "native", "wasm", "js" ],
+  },
+)

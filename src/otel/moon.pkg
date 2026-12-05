@@ -19,3 +19,15 @@ import {
   "moonbitstack/moontel/propagate",
   "moonbitstack/moontel/trace",
 } for "test"
+
+// Work around upstream moonc v1.0.0-rc1 + moonbitlang/async@0.22.11 wasm-gc scheduler global type mismatch.
+
+warnings = "-unused_package"
+
+options(
+  targets: {
+    "meta_context_test.mbt": [ "native", "wasm", "js" ],
+    "otlp_test.mbt": [ "native", "wasm", "js" ],
+    "tracing_test.mbt": [ "native", "wasm", "js" ],
+  },
+)

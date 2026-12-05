@@ -589,7 +589,7 @@ async fn read_body(client : @net.Client) -> Bytes {
   while true {
     let chunk = client.read_some() catch { _ => None }
     guard chunk is Some(chunk) else { break }
-    out.write_bytes(chunk)
+    out.write_bytesview(chunk)
   }
   out.to_bytes()
 }
