@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>moonmcp</title><path d="M32.00 5.00L55.38 18.50L55.38 45.50L32.00 59.00L8.62 45.50L8.62 18.50Z" fill="none" stroke="#C98A4B" stroke-width="4" stroke-linejoin="round"/><path d="M32.00 20.00L42.39 26.00L32 32L21.61 26.00Z" fill="#EFC08A"/><path d="M42.39 26.00L42.39 38.00L32.00 44.00L32 32Z" fill="#C98A4B"/><path d="M32.00 44.00L21.61 38.00L21.61 26.00L32 32Z" fill="#8a5a2c"/><g stroke="#C98A4B" stroke-width="2.6" stroke-linecap="round"><path d="M42.39 26.00L55.38 18.50"/><path d="M32.00 44.00L32.00 59.00"/><path d="M21.61 26.00L8.62 18.50"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>moonmcp</title>
+  <style>
+    .mcp-bg { fill: #1c1917; stroke: #c98a4b; }
+    .mcp-in { stroke: #f5e6d3; }
+    @media (prefers-color-scheme: light) {
+      .mcp-bg { fill: #faf6f0; stroke: #a86b32; }
+      .mcp-in { stroke: #292524; }
+    }
+  </style>
+  <polygon class="mcp-bg" points="32,6 55,19 55,45 32,58 9,45 9,19" stroke-width="3.2" stroke-linejoin="round"/>
+  <path class="mcp-in" d="M32 18l12 7v14l-12 7-12-7V25z M20 25l12 7 12-7 M32 32v14" fill="none" stroke-width="2.6" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="3" fill="#c98a4b"/>
+</svg>
