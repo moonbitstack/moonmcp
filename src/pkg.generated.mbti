@@ -22,6 +22,8 @@ pub fn[T : @json.FromJson] decode(Map[String, @json.Json], String) -> T raise @j
 
 pub fn[T : @json.FromJson] decode_option(Map[String, @json.Json], String) -> T? raise @json.JsonDecodeError
 
+pub fn encode_json(@json.Json) -> String
+
 pub fn text_block(String) -> @types.ContentBlock
 
 // Errors

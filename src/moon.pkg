@@ -11,4 +11,5 @@ import {
   "moonbitstack/moonmcp/providers",
   "moonbitstack/moonmcp/transforms",
   "moonbitstack/moonmcp/layers",
+  "moonbitstack/moonjson/json",
 }

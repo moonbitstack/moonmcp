@@ -58,3 +58,8 @@ pub using @layers {
   type Telemetry,
   type Span,
 }
+
+///|
+pub fn encode_json(value : Json) -> String {
+  @json.dumps(value)
+}

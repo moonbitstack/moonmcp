@@ -40,7 +40,7 @@ test "resources: fixed, templated, and JSON for anything not text" {
     ),
   )
   assert_true(code.contains("mcp.resource("))
-  assert_true(code.contains("ToJson::to_json(config()).stringify()"))
+  assert_true(code.contains("@moonmcp.encode_json(ToJson::to_json(config()))"))
   assert_true(code.contains("mime_type=\"application/json\""))
   assert_true(code.contains("mcp.template("))
   assert_true(code.contains("@moonmcp.decode(params, \"id\")"))

@@ -58,7 +58,7 @@ pub fn register(mcp : @moonmcp.Server) -> Unit {
   )
   mcp.resource(
     "config://app",
-    () => ToJson::to_json(config()).stringify(),
+    () => @moonmcp.encode_json(ToJson::to_json(config())),
     description="The app configuration",
     mime_type="application/json",
   )

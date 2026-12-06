@@ -122,7 +122,7 @@ fn statement(
       let body = if text {
         "\{handler}(\{call})"
       } else {
-        "ToJson::to_json(\{handler}(\{call})).stringify()"
+        "@moonmcp.encode_json(ToJson::to_json(\{handler}(\{call})))"
       }
       let mime = match args.str("mime_type") {
         Some(m) => ["mime_type=\{quoted(m)}"]
