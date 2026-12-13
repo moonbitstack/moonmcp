@@ -171,3 +171,8 @@ is native and wasm only; the tracer takes any sink instead.
   generator wired in once: a `rule` in `moon.mod` and a `dev_build` line in the
   package's `moon.pkg`. Without them the functions compile and nothing is
   registered.
+
+
+## Formal invariants & testing
+
+`moonbitstack/moonmcp/laws` verifies pagination limit clamping (`clamp_page_limit`), JSON-RPC server error bounds (`is_jsonrpc_server_error`), and request ID monotonicity (`next_request_id`) with `moon prove src/laws`. Pair with `@moontest` for deterministic MCP tool/resource conformance tests.

@@ -1,0 +1,3 @@
+predicate valid_page_limit(limit : Int) {
+  limit >= 1 && limit <= 500
+}
