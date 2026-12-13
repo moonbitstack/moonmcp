@@ -618,62 +618,43 @@ priv struct Frame {
 /// An event that carries only `id` and `retry` — the priming event a stream
 /// opens with — comes back with `data` unset and is still an event: it is what
 /// a reconnection has to remember.
-async fn read_frame(client : @net.Client) -> Frame? {
-  let data = StringBuilder::StringBuilder()
-  let mut started = false
-  let mut id : String? = None
-  let mut retry : Int32? = None
-  let mut seen = false
-  while true {
-    let line = client.read_until("\n") catch { _ => return None }
-    guard line is Some(line) else { return None }
-    let line = line.trim(chars="\r\n").to_owned()
-    if line.is_empty() {
-      if seen {
-        return Some({
-          data: if started {
-            Some(data.to_string())
-          } else {
-            None
-          },
-          id,
-          retry,
-        })
-      }
-      continue
+fn step_sse_line(
+  parser : @sse.Parser,
+  line : String,
+  saw_meta : Ref[Bool],
+) -> Frame? {
+  let trimmed = line.trim(chars="\r\n").to_owned()
+  let events = parser.push((trimmed + "\n")[:])
+  if events.length() > 0 {
+    let ev = events[0]
+    return Some({ data: Some(ev.data), id: ev.id, retry: ev.retry, })
+  }
+  if trimmed.is_empty() {
+    if saw_meta.val {
+      saw_meta.val = false
+      return Some({ data: None, id: parser.last_id(), retry: parser.retry(), })
     }
-    if line.has_prefix("data:") {
-      seen = true
-      if started {
-        data.write_char('\n')
-      }
-      started = true
-      data.write_string(line.exact_view(start=5).to_owned())
-    } else if line.has_prefix("id:") {
-      seen = true
-      id = Some(line.exact_view(start=3).to_owned().trim(chars=" ").to_owned())
-    } else if line.has_prefix("retry:") {
-      seen = true
-      let text = line.exact_view(start=6).to_owned().trim(chars=" ").to_owned()
-      match digits_of(text) {
-        Some(ms) if ms > 0 => retry = Some(ms)
-        _ => ()
-      }
-    }
+    return None
+  }
+  if trimmed.has_prefix("id:") || trimmed.has_prefix("retry:") {
+    saw_meta.val = true
   }
   None
 }
 
 ///|
-/// The number `text` is, when it is one.
-fn digits_of(text : String) -> Int32? {
-  let parsed : Json? = Some(@moonjson.loads(text, @moonjson.strict)) catch {
-    _ => None
+async fn read_frame(client : @net.Client) -> Frame? {
+  let parser = @sse.Parser::new()
+  let saw_meta = Ref(false)
+  while true {
+    let line = client.read_until("\n") catch { _ => return None }
+    guard line is Some(line) else { return None }
+    match step_sse_line(parser, line, saw_meta) {
+      Some(frame) => return Some(frame)
+      None => ()
+    }
   }
-  match parsed {
-    Some(Number(value, ..)) => Some(value.to_int())
-    _ => None
-  }
+  None
 }
 
 ///|
