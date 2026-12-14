@@ -395,6 +395,10 @@ pub extend Settings with Debug::{to_repr}
 pub extend Settings with Eq::{not_equal, equal}
 
 ///|
+/// Default server settings preset.
+pub let settings : Settings = Settings::new()
+
+///|
 pub extend TelemetryMode with Debug::{to_repr}
 
 ///|

@@ -21,9 +21,9 @@ description = "The servers and clients that need a program to run them: mooncat 
 source = "src"
 
 import {
-  "moonbitlang/async@0.22.5",
-  "moonbitstack/moonasgi@0.12.0",
-  "moonbitstack/mooncat@0.21.3",
-  "moonbitstack/moonmcp@0.2.3",
-  "moonbitstack/moonbase@0.5.2",
+  "moonbitlang/async@0.22.11",
+  "moonbitstack/moonasgi@0.13.4",
+  "moonbitstack/mooncat@0.21.8",
+  "moonbitstack/moonmcp@0.2.8",
+  "moonbitstack/moonbase@0.5.3",
 }

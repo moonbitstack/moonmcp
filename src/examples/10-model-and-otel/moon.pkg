@@ -1,0 +1,8 @@
+pkgtype(kind: "executable")
+
+import {
+  "moonbitstack/moonmcp",
+  "moonbitstack/moonmcp/otel",
+  "moonbitstack/moonmodel",
+  "moonbitstack/moontel/trace",
+}

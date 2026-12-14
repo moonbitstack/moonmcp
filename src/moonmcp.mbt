@@ -13,7 +13,7 @@ pub using @server {
 }
 
 ///|
-pub using @tools {type Tool, type ToolResult}
+pub using @tools {type Tool, type ToolResult, tool_schema_of_model}
 
 ///|
 pub using @resources {type Resource, type ResourceTemplate}

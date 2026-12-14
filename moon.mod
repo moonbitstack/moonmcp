@@ -1,6 +1,6 @@
 name = "moonbitstack/moonmcp"
 
-version = "0.2.7"
+version = "0.2.8"
 
 readme = "README.md"
 
@@ -63,9 +63,10 @@ import {
   "moonbitlang/async@0.22.11",
   "moonbitstack/moonhttp@0.16.3",
   "moonbitstack/moonschema@0.3.2",
-  "moonbitstack/moonasgi@0.13.3",
+  "moonbitstack/moonasgi@0.13.4",
   "moonbitstack/moonbase@0.5.3",
   "moonbitstack/moonast@0.3.3",
+  "moonbitstack/moonmodel@0.2.3",
   "moonbitstack/moonlog@0.5.1",
   "moonbitstack/mooncred@0.9.0",
   "moonbitstack/mooncrypt@0.5.3",
@@ -74,6 +75,6 @@ import {
   "moonbitstack/moonward@0.3.3",
   "moonbitstack/moonrand@0.2.2",
   "moonbitstack/moonurl@0.3.2",
-  "moonbitstack/moontel@0.3.5",
+  "moonbitstack/moontel@0.3.6",
   "moonbitstack/moonjson@0.5.3",
 }

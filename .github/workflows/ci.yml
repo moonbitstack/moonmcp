@@ -86,6 +86,10 @@ jobs:
           printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}}}}' \
             | moon run src/examples/05-extensions --target native | grep -q '"name":"bench_add"'
 
+      - name: model and otel example runs
+        if: runner.os == 'Linux'
+        run: moon run src/examples/10-model-and-otel --target native | grep -q 'tools=1'
+
       - name: the documentation page is served beside the endpoint
         if: runner.os == 'Linux'
         shell: bash

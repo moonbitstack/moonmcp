@@ -10,6 +10,7 @@ import {
   "moonbitstack/moonmcp/exceptions",
   "moonbitstack/moonmcp/tasks",
   "moonbitstack/moonmcp/types",
+  "moonbitstack/moonmodel",
 }
 
 // Values
@@ -18,6 +19,8 @@ pub fn convert_to_content(@json.Json) -> Array[@types.ContentBlock] raise @json.
 pub fn default_title(String) -> String
 
 pub fn is_valid_tool_name(String) -> Bool
+
+pub fn tool_schema_of_model(@moonmodel.Model, known? : Array[@moonmodel.Model]) -> @json.Json
 
 // Errors
 

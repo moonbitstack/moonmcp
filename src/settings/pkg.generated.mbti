@@ -11,6 +11,8 @@ pub fn log_level_from_wire(String) -> LogLevel?
 
 pub fn session_idle_timeout_from_wire(String) -> SessionIdleTimeout?
 
+pub let settings : Settings
+
 pub fn telemetry_mode_from_wire(String) -> TelemetryMode?
 
 pub let ten_mb_in_bytes : Int32

@@ -15,6 +15,7 @@ import {
   "moonbitstack/moonmcp/tools",
   "moonbitstack/moonmcp/transforms",
   "moonbitstack/moonmcp/types",
+  "moonbitstack/moonmodel",
 }
 
 // Values
@@ -25,6 +26,8 @@ pub fn[T : @json.FromJson] decode_option(Map[String, @json.Json], String) -> T? 
 pub fn encode_json(@json.Json) -> String
 
 pub fn text_block(String) -> @types.ContentBlock
+
+pub fn tool_schema_of_model(@moonmodel.Model, known? : Array[@moonmodel.Model]) -> @json.Json
 
 // Errors
 
