@@ -71,7 +71,9 @@ The endpoint is `http://127.0.0.1:12000/mcp`.
 
 `Client::connect` takes a transport. `Memory` reaches a server in the same
 program, `Lines` a pair of line streams (a child's stdio), and `Http` an
-endpoint:
+endpoint. Use `Http::with_transport(url, transport)` when you want to plug in a
+`@moonfetch.HttpTransport` (`@moonfetch.Client`, `CachedTransport`, or
+`MockTransport` for tests):
 
 ```moonbit
 async fn main {

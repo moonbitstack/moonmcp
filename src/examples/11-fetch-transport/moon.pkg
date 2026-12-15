@@ -1,0 +1,10 @@
+supported_targets = "+native"
+
+import {
+  "moonbitstack/moonmcp/client",
+  "moonbitstack/moonmcp/client/http",
+  "moonbitstack/moonfetch",
+  "moonbitlang/core/encoding/utf8",
+}
+
+pkgtype(kind: "executable")

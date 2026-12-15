@@ -556,6 +556,29 @@ which needs a socket and so is native only:
 let client = @client.Client::connect(@http.Http::new("http://127.0.0.1:12000/mcp"))
 ```
 
+To share an existing `@moonfetch.HttpTransport` (such as `@moonfetch.Client`,
+`@moonfetch.CachedTransport`, `@moonfetch.MockTransport`, or a custom transport
+with retries, pooling, or recording), construct the transport with
+`Http::with_transport`:
+
+```moonbit nocheck
+let transport = @http.Http::with_transport(
+  "http://127.0.0.1:12000/mcp",
+  @moonfetch.MockTransport::new(req => {
+    ignore(req)
+    {
+      status: 200,
+      reason: "OK",
+      version: "HTTP/1.1",
+      headers: [("content-type", "application/json")],
+      url: "http://127.0.0.1:12000/mcp",
+      body: b"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"tools\":[]}}",
+    }
+  }),
+)
+let client = @client.Client::connect(transport, protocol_version="2026-07-28")
+```
+
 `Lines` carries the same messages over any pair of line streams, which is what a
 server started as a child process speaks.
 
@@ -795,6 +818,7 @@ writes the configuration above.
 | [`06-interop`](src/examples/06-interop/) | The client against a server written with the official TypeScript SDK, over Streamable HTTP and over a child's stdio: `moon run src/examples/06-interop --target native -- http <url>` |
 | [`guide/ann`](src/examples/guide/ann/), [`guide/fns`](src/examples/guide/fns/), [`guide/cls`](src/examples/guide/cls/) | The same server written three ways; `guide/check` sends each request to all three and fails if one of them answers differently |
 | [`08-conformance-client`](src/examples/08-conformance-client/) | The client the official conformance suite drives, one scenario per run |
+| [`11-fetch-transport`](src/examples/11-fetch-transport/) | Routing `Http::with_transport` through a `@moonfetch.HttpTransport`: `moon run src/examples/11-fetch-transport --target native` |
 | [`integration/`](integration/) | The examples that need a server to run them, and the server the conformance suite tests; a module of its own, so the library carries neither |
 
 ## Packages
