@@ -23,7 +23,7 @@ source = "src"
 import {
   "moonbitlang/async@0.22.11",
   "moonbitstack/moonasgi@0.13.4",
-  "moonbitstack/mooncat@0.21.8",
+  "moonbitstack/mooncat@0.21.9",
   "moonbitstack/moonmcp@0.2.8",
   "moonbitstack/moonbase@0.5.3",
 }
