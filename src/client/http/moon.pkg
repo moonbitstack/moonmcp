@@ -8,6 +8,8 @@ import {
   "moonbitlang/async",
   "moonbitlang/async/http" @net,
   "moonbitlang/core/encoding/utf8",
+  "moonbitstack/moonfetch",
+  "moonbitstack/moonhttp/method",
   "moonbitstack/moonhttp/sse",
   "moonbitstack/moonjson",
 }

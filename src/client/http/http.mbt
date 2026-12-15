@@ -29,6 +29,7 @@ pub struct Http {
   last_event : Ref[String?]
   retry_ms : Ref[Int32]
   answer : Ref[(async (Json) -> Json?)?]
+  priv transport : &@moonfetch.HttpTransport?
 }
 
 ///|
@@ -51,6 +52,7 @@ pub fn Http::new(
     last_event: Ref(None),
     retry_ms: Ref(1000),
     answer: Ref(None),
+    transport: None,
   }
 }
 
@@ -77,6 +79,10 @@ pub impl @client.Transport for Http with fn ask(
 ///|
 /// A notification is one POST, with nothing read back beyond the status.
 pub impl @client.Transport for Http with fn tell(self : Http, message : Json) -> Unit {
+  if self.transport is Some(tr) {
+    self.tell_via_transport(tr, message)
+    return
+  }
   let client = @net.Client::Client(origin_of(self.url)) catch { _ => return }
   defer client.close()
   let response = client.post(
@@ -98,6 +104,10 @@ pub impl @client.Transport for Http with fn listen(
   message : Json,
   on_notification : async (Json) -> Unit,
 ) -> Unit {
+  if self.transport is Some(tr) {
+    self.listen_via_transport(tr, message, on_notification)
+    return
+  }
   let client = @net.Client::Client(origin_of(self.url)) catch { _ => return }
   defer client.close()
   let headers = self.headers_for(message)
@@ -165,6 +175,9 @@ async fn Http::exchange(
   message : Json,
   on_notification : async (Json) -> Unit,
 ) -> Sent {
+  if self.transport is Some(tr) {
+    return self.exchange_via_transport(tr, message, on_notification)
+  }
   // A stateful server sends the questions it has for this client on the one
   // stream it keeps beside the session — the `GET` one. It is opened before the
   // message goes out, because a question asked while no stream is there has
@@ -483,6 +496,10 @@ async fn Http::dispatch(
 ///|
 /// Send a reply the server asked for on the same endpoint.
 async fn Http::reply_with(self : Http, reply : Json) -> Unit {
+  if self.transport is Some(tr) {
+    self.reply_via_transport(tr, reply)
+    return
+  }
   let client = @net.Client::Client(origin_of(self.url)) catch { _ => return }
   defer client.close()
   let headers : @net.Headers = {

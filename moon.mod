@@ -62,6 +62,7 @@ description = "Model Context Protocol servers and clients for MoonBit."
 import {
   "moonbitlang/async@0.22.11",
   "moonbitstack/moonhttp@0.16.3",
+  "moonbitstack/moonfetch@0.3.0",
   "moonbitstack/moonschema@0.3.2",
   "moonbitstack/moonasgi@0.13.4",
   "moonbitstack/moonbase@0.5.3",
