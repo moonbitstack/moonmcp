@@ -1,6 +1,6 @@
 name = "moonbitstack/moonmcp"
 
-version = "0.2.9"
+version = "0.2.10"
 
 readme = "README.md"
 
@@ -61,21 +61,21 @@ description = "Model Context Protocol servers and clients for MoonBit."
 
 import {
   "moonbitlang/async@0.22.11",
-  "moonbitstack/moonhttp@0.16.3",
-  "moonbitstack/moonfetch@0.3.0",
-  "moonbitstack/moonschema@0.3.2",
-  "moonbitstack/moonasgi@0.13.4",
+  "moonbitstack/moonhttp@0.16.4",
+  "moonbitstack/moonfetch@0.3.1",
+  "moonbitstack/moonschema@0.3.3",
+  "moonbitstack/moonasgi@0.14.1",
   "moonbitstack/moonbase@0.5.3",
   "moonbitstack/moonast@0.3.3",
-  "moonbitstack/moonmodel@0.2.4",
-  "moonbitstack/moonlog@0.5.1",
-  "moonbitstack/mooncred@0.9.1",
-  "moonbitstack/mooncrypt@0.5.3",
+  "moonbitstack/moonmodel@0.2.5",
+  "moonbitstack/moonlog@0.5.2",
+  "moonbitstack/mooncred@0.9.2",
+  "moonbitstack/mooncrypt@0.5.4",
   "moonbitlang/parser@0.4.9",
-  "moonbitstack/moonjrpc@0.2.2",
-  "moonbitstack/moonward@0.3.3",
+  "moonbitstack/moonjrpc@0.2.3",
+  "moonbitstack/moonward@0.3.5",
   "moonbitstack/moonrand@0.2.3",
-  "moonbitstack/moonurl@0.3.3",
-  "moonbitstack/moontel@0.3.6",
+  "moonbitstack/moonurl@0.3.4",
+  "moonbitstack/moontel@0.3.7",
   "moonbitstack/moonjson@0.5.3",
 }
