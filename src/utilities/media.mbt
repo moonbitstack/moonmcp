@@ -67,7 +67,7 @@ pub fn Image::new(
   data? : Bytes,
   format? : String,
   annotations? : @types.Annotations,
-) -> Image raise @exceptions.FastMCPError {
+) -> Image raise @exceptions.McpError {
   if path is None && data is None {
     raise @exceptions.Validation("Either path or data must be provided")
   }
@@ -86,7 +86,7 @@ pub fn Image::new(
 }
 
 ///|
-fn Image::encoded_data(self : Image) -> String raise @exceptions.FastMCPError {
+fn Image::encoded_data(self : Image) -> String raise @exceptions.McpError {
   match self.data {
     Some(data) => encode_base64(data)
     None =>
@@ -102,7 +102,7 @@ pub fn Image::to_image_content(
   self : Image,
   mime_type? : String,
   annotations? : @types.Annotations,
-) -> @types.ContentBlock raise @exceptions.FastMCPError {
+) -> @types.ContentBlock raise @exceptions.McpError {
   @types.Image(
     data=self.encoded_data(),
     mime_type=mime_type.unwrap_or(self.mime_type),
@@ -116,7 +116,7 @@ pub fn Image::to_image_content(
 pub fn Image::to_data_uri(
   self : Image,
   mime_type? : String,
-) -> String raise @exceptions.FastMCPError {
+) -> String raise @exceptions.McpError {
   "data:\{mime_type.unwrap_or(self.mime_type)};base64,\{self.encoded_data()}"
 }
 
@@ -163,7 +163,7 @@ pub fn Audio::new(
   data? : Bytes,
   format? : String,
   annotations? : @types.Annotations,
-) -> Audio raise @exceptions.FastMCPError {
+) -> Audio raise @exceptions.McpError {
   if path is None && data is None {
     raise @exceptions.Validation("Either path or data must be provided")
   }
@@ -182,7 +182,7 @@ pub fn Audio::new(
 }
 
 ///|
-fn Audio::encoded_data(self : Audio) -> String raise @exceptions.FastMCPError {
+fn Audio::encoded_data(self : Audio) -> String raise @exceptions.McpError {
   match self.data {
     Some(data) => encode_base64(data)
     None =>
@@ -198,7 +198,7 @@ pub fn Audio::to_audio_content(
   self : Audio,
   mime_type? : String,
   annotations? : @types.Annotations,
-) -> @types.ContentBlock raise @exceptions.FastMCPError {
+) -> @types.ContentBlock raise @exceptions.McpError {
   @types.Audio(
     data=self.encoded_data(),
     mime_type=mime_type.unwrap_or(self.mime_type),
@@ -265,7 +265,7 @@ pub fn File::new(
   format? : String,
   name? : String,
   annotations? : @types.Annotations,
-) -> File raise @exceptions.FastMCPError {
+) -> File raise @exceptions.McpError {
   if path is None && data is None {
     raise @exceptions.Validation("Either path or data must be provided")
   }
@@ -331,7 +331,7 @@ fn pick_annotations(
 }
 
 ///|
-fn File::embedded_uri(self : File) -> String raise @exceptions.FastMCPError {
+fn File::embedded_uri(self : File) -> String raise @exceptions.McpError {
   match self.path {
     Some(path) => "file:///\{pct_encode_component(path)}"
     None => {
@@ -368,7 +368,7 @@ pub fn File::to_resource_content(
   self : File,
   mime_type? : String,
   annotations? : @types.Annotations,
-) -> @types.ContentBlock raise @exceptions.FastMCPError {
+) -> @types.ContentBlock raise @exceptions.McpError {
   guard self.data is Some(raw_data) else {
     raise @exceptions.Validation(
       "No resource data available: path-based loading requires native IO",

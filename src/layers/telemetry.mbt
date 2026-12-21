@@ -49,7 +49,7 @@ pub fn Telemetry::layer(self : Telemetry) -> Layer {
   Layer::new(name="telemetry", run=async fn(
     call,
     next,
-  ) -> Json raise @exceptions.FastMCPError {
+  ) -> Json raise @exceptions.McpError {
     let started = @bench.monotonic_clock_start()
     let answer = {
       errdefer self.record(

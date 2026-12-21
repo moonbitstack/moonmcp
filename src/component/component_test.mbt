@@ -82,7 +82,7 @@ test "fastmcp metadata falls back to the legacy namespace" {
 
 ///|
 test "coerce version accepts scalars and rejects the rest" {
-  fn attempt(value : Json?) -> Result[String?, @exceptions.FastMCPError] {
+  fn attempt(value : Json?) -> Result[String?, @exceptions.McpError] {
     Ok(@component.coerce_version(value)) catch {
       e => Err(e)
     }

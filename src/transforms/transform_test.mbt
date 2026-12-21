@@ -1,9 +1,7 @@
 ///|
 /// The answer a test tool gives.
 #warnings("-unused_async")
-async fn answer(
-  name : String,
-) -> @tools.ToolResult raise @exceptions.FastMCPError {
+async fn answer(name : String) -> @tools.ToolResult raise @exceptions.McpError {
   if name.is_empty() {
     raise @exceptions.Tool("a tool with no name")
   }
@@ -15,7 +13,7 @@ async fn answer(
 #warnings("-unused_async")
 async fn body(
   text : String,
-) -> @resources.RawResourceValue raise @exceptions.FastMCPError {
+) -> @resources.RawResourceValue raise @exceptions.McpError {
   if text.is_empty() {
     raise @exceptions.Resource("an empty body")
   }
@@ -29,7 +27,7 @@ fn tool(name : String, tags~ : Array[String] = []) -> @tools.Tool {
     parameters={ "type": "object" },
     run_fn=async fn(
       _arguments,
-    ) -> @tools.ToolResult raise @exceptions.FastMCPError {
+    ) -> @tools.ToolResult raise @exceptions.McpError {
       answer(name)
     },
     tags=@set.Set::from_array(tags),
@@ -42,7 +40,7 @@ fn tool(name : String, tags~ : Array[String] = []) -> @tools.Tool {
 fn resource(uri : String, tags~ : Array[String] = []) -> @resources.Resource {
   @resources.Resource::new(
     uri,
-    read_fn=async fn() -> @resources.RawResourceValue raise @exceptions.FastMCPError {
+    read_fn=async fn() -> @resources.RawResourceValue raise @exceptions.McpError {
       body("body")
     },
     tags=@set.Set::from_array(tags),
@@ -53,7 +51,7 @@ fn resource(uri : String, tags~ : Array[String] = []) -> @resources.Resource {
 fn template(pattern : String) -> @resources.ResourceTemplate {
   @resources.ResourceTemplate::new(pattern, parameters={ "type": "object" }, read_fn=async fn(
     _arguments,
-  ) -> @resources.RawResourceValue raise @exceptions.FastMCPError {
+  ) -> @resources.RawResourceValue raise @exceptions.McpError {
     body("body")
   }) catch {
     _ => abort("the test template does not build")

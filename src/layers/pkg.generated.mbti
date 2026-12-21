@@ -9,7 +9,7 @@ import {
 }
 
 // Values
-pub async fn chain(Array[Layer], Call, async (Call) -> @json.Json raise @exceptions.FastMCPError) -> @json.Json raise @exceptions.FastMCPError
+pub async fn chain(Array[Layer], Call, async (Call) -> @json.Json raise @exceptions.McpError) -> @json.Json raise @exceptions.McpError
 
 pub let refused_code : Int32
 
@@ -42,13 +42,13 @@ pub(all) struct Layer {
   name : String
   // private fields
 }
-pub fn Layer::new(name? : String, run~ : async (Call, Next) -> @json.Json raise @exceptions.FastMCPError) -> Self
-pub async fn Layer::serve(Self, Call, Next) -> @json.Json raise @exceptions.FastMCPError
+pub fn Layer::new(name? : String, run~ : async (Call, Next) -> @json.Json raise @exceptions.McpError) -> Self
+pub async fn Layer::serve(Self, Call, Next) -> @json.Json raise @exceptions.McpError
 
 pub(all) struct Next {
   // private fields
 }
-pub async fn Next::then(Self, Call) -> @json.Json raise @exceptions.FastMCPError
+pub async fn Next::then(Self, Call) -> @json.Json raise @exceptions.McpError
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Operation {

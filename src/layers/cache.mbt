@@ -70,7 +70,7 @@ pub fn Caching::layer(self : Caching) -> Layer {
   Layer::new(name="cache", run=async fn(
     call,
     next,
-  ) -> Json raise @exceptions.FastMCPError {
+  ) -> Json raise @exceptions.McpError {
     guard self.operations.contains(call.operation) else {
       return next.then(call)
     }

@@ -19,7 +19,7 @@ test "tool name validation follows SEP-986" {
 
 ///|
 test "tool result requires content or structured content" {
-  let empty : Result[@tools.ToolResult, @exceptions.FastMCPError] = Ok(
+  let empty : Result[@tools.ToolResult, @exceptions.McpError] = Ok(
     @tools.ToolResult::new(),
   ) catch {
     e => Err(e)

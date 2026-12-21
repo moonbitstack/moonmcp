@@ -306,7 +306,7 @@ async test "template matches and blocks traversal" {
   // A literal traversal payload does not even match the `[^/]+` pattern.
   assert_true(template.matches("files://docs/../../etc/passwd", None) is None)
   // An encoded traversal matches and is then blocked by screening.
-  let blocked : Result[Map[String, Json]?, @exceptions.FastMCPError] = Ok(
+  let blocked : Result[Map[String, Json]?, @exceptions.McpError] = Ok(
     template.matches(
       "files://docs/%2E%2E%2Fetc%2Fpasswd",
       Some(@resources.ResourceSecurity::default()),
@@ -342,7 +342,7 @@ async test "template creates concrete resources" {
 
 ///|
 test "template requires at least one parameter" {
-  let built : Result[@resources.ResourceTemplate, @exceptions.FastMCPError] = Ok(
+  let built : Result[@resources.ResourceTemplate, @exceptions.McpError] = Ok(
     @resources.ResourceTemplate::new(
       "weather://static",
       parameters=Json::object({}),

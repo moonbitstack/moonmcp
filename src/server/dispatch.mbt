@@ -753,7 +753,7 @@ async fn Server::through_call(
   )
   @layers.chain(self.layers, call, async fn(
     _call,
-  ) -> Json raise @exceptions.FastMCPError {
+  ) -> Json raise @exceptions.McpError {
     carried(end)
   }) catch {
     e => raise as_fail(e)
@@ -780,7 +780,7 @@ async fn Server::through_listing(
   )
   @layers.chain(self.layers, call, async fn(
     _call,
-  ) -> Json raise @exceptions.FastMCPError {
+  ) -> Json raise @exceptions.McpError {
     listed(end)
   }) catch {
     e => raise as_fail(e)
@@ -790,7 +790,7 @@ async fn Server::through_listing(
 ///|
 /// The innermost step of a call: the server's own answer, its refusal carried
 /// across as the error the chain speaks.
-async fn carried(end : async () -> Json) -> Json raise @exceptions.FastMCPError {
+async fn carried(end : async () -> Json) -> Json raise @exceptions.McpError {
   end() catch {
     Fail(code~, message~, data~) =>
       raise @exceptions.Mcp({ code, message, data, })
@@ -807,7 +807,7 @@ async fn carried(end : async () -> Json) -> Json raise @exceptions.FastMCPError 
 /// The innermost step of a listing: assembling one cannot fail, so the only
 /// error that can reach it is the chain's own refusal above.
 #warnings("-unused_async-unused_error_type")
-async fn listed(end : () -> Json) -> Json raise @exceptions.FastMCPError {
+async fn listed(end : () -> Json) -> Json raise @exceptions.McpError {
   end()
 }
 

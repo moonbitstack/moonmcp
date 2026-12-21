@@ -21,6 +21,10 @@ pub let invalid_params : Int32 = -32602
 pub let internal_error : Int32 = -32603
 
 ///|
+/// The MCP code for a requested resource that does not exist.
+pub let resource_not_found : Int32 = -32002
+
+///|
 /// The protocol version this implementation speaks.
 pub let latest_protocol_version : String = "2025-11-25"
 

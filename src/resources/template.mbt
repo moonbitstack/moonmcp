@@ -17,10 +17,10 @@ pub(all) struct ResourceTemplate {
   /// Non-exploded `{?name}` query parameters whose value is a list.
   list_query_params : @set.Set[String]
   segments : Array[TemplateSegment]
-  read_fn : async (Map[String, Json]) -> RawResourceValue raise @exceptions.FastMCPError
+  read_fn : async (Map[String, Json]) -> RawResourceValue raise @exceptions.McpError
   /// The reader that also takes the request it serves; `None` when the
   /// template was registered from a function that wants only its parameters.
-  context_read_fn : (async (Map[String, Json], @context.Context) -> RawResourceValue raise @exceptions.FastMCPError)?
+  context_read_fn : (async (Map[String, Json], @context.Context) -> RawResourceValue raise @exceptions.McpError)?
 }
 
 ///|
@@ -62,7 +62,7 @@ pub fn ResourceTemplate::resolve_security(
 pub fn ResourceTemplate::new(
   uri_template : String,
   parameters~ : Json,
-  read_fn~ : async (Map[String, Json]) -> RawResourceValue raise @exceptions.FastMCPError,
+  read_fn~ : async (Map[String, Json]) -> RawResourceValue raise @exceptions.McpError,
   name? : String,
   version? : String,
   title? : String,
@@ -74,8 +74,8 @@ pub fn ResourceTemplate::new(
   annotations? : @types.Annotations,
   security~ : ResourceSecuritySetting = Inherit,
   list_query_params~ : @set.Set[String] = @set.Set::from_array([]),
-  context_read_fn? : async (Map[String, Json], @context.Context) -> RawResourceValue raise @exceptions.FastMCPError,
-) -> ResourceTemplate raise @exceptions.FastMCPError {
+  context_read_fn? : async (Map[String, Json], @context.Context) -> RawResourceValue raise @exceptions.McpError,
+) -> ResourceTemplate raise @exceptions.McpError {
   let all_params = parse_template_params(uri_template)
   if all_params.is_empty() {
     raise @exceptions.Validation(
@@ -129,7 +129,7 @@ pub fn ResourceTemplate::matches(
   self : ResourceTemplate,
   uri : String,
   security : ResourceSecurity?,
-) -> Map[String, Json]? raise @exceptions.FastMCPError {
+) -> Map[String, Json]? raise @exceptions.McpError {
   let list_params : Array[String] = if uri.contains("?") {
     self.list_query_params.to_array()
   } else {
@@ -162,7 +162,7 @@ pub fn ResourceTemplate::matches(
 pub async fn ResourceTemplate::read(
   self : ResourceTemplate,
   arguments : Map[String, Json],
-) -> RawResourceValue raise @exceptions.FastMCPError {
+) -> RawResourceValue raise @exceptions.McpError {
   (self.read_fn)(arguments)
 }
 
@@ -173,7 +173,7 @@ pub async fn ResourceTemplate::read_with(
   self : ResourceTemplate,
   arguments : Map[String, Json],
   context : @context.Context,
-) -> RawResourceValue raise @exceptions.FastMCPError {
+) -> RawResourceValue raise @exceptions.McpError {
   match self.context_read_fn {
     Some(read) => read(arguments, context)
     None => self.read(arguments)
@@ -200,7 +200,7 @@ pub async fn ResourceTemplate::read_result(
   self : ResourceTemplate,
   _uri : String,
   params : Map[String, Json],
-) -> ResourceResult raise @exceptions.FastMCPError {
+) -> ResourceResult raise @exceptions.McpError {
   self.convert_result(self.read(params))
 }
 
@@ -256,7 +256,7 @@ pub fn ResourceTemplate::to_mcp_template(
 /// original function is lost.
 pub fn ResourceTemplate::from_mcp_template(
   mcp_template : @types.ResourceTemplate,
-) -> ResourceTemplate raise @exceptions.FastMCPError {
+) -> ResourceTemplate raise @exceptions.McpError {
   ResourceTemplate::new(
     mcp_template.uri_template,
     parameters=Json::object({}),

@@ -58,7 +58,7 @@ pub fn RateLimiting::layer(self : RateLimiting) -> Layer {
   Layer::new(name="rate limit", run=async fn(
     call,
     next,
-  ) -> Json raise @exceptions.FastMCPError {
+  ) -> Json raise @exceptions.McpError {
     guard self.operations.contains(call.operation) else {
       return next.then(call)
     }

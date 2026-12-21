@@ -13,10 +13,10 @@ pub(all) struct Resource {
   uri : String
   mime_type : String
   annotations : @types.Annotations?
-  read_fn : async () -> RawResourceValue raise @exceptions.FastMCPError
+  read_fn : async () -> RawResourceValue raise @exceptions.McpError
   /// The reader that also takes the request it serves; `None` when the
   /// resource was registered from a function that wants no context.
-  context_read_fn : (async (@context.Context) -> RawResourceValue raise @exceptions.FastMCPError)?
+  context_read_fn : (async (@context.Context) -> RawResourceValue raise @exceptions.McpError)?
 }
 
 ///|
@@ -47,7 +47,7 @@ pub impl @component.Component for Resource with fn get_meta(self) {
 /// Register a resource at `uri`. The name defaults to the URI when absent.
 pub fn Resource::new(
   uri : String,
-  read_fn~ : async () -> RawResourceValue raise @exceptions.FastMCPError,
+  read_fn~ : async () -> RawResourceValue raise @exceptions.McpError,
   name? : String,
   version? : String,
   title? : String,
@@ -57,7 +57,7 @@ pub fn Resource::new(
   tags~ : @set.Set[String] = @set.Set::from_array([]),
   meta? : Map[String, Json],
   annotations? : @types.Annotations,
-  context_read_fn? : async (@context.Context) -> RawResourceValue raise @exceptions.FastMCPError,
+  context_read_fn? : async (@context.Context) -> RawResourceValue raise @exceptions.McpError,
 ) -> Resource {
   {
     component: @component.ComponentBase::new(
@@ -142,7 +142,7 @@ pub fn Resource::binary(
 /// A resource backed by a closure computing its value on read.
 pub fn Resource::from_function(
   uri : String,
-  read_fn~ : async () -> RawResourceValue raise @exceptions.FastMCPError,
+  read_fn~ : async () -> RawResourceValue raise @exceptions.McpError,
   name? : String,
   version? : String,
   title? : String,
@@ -152,7 +152,7 @@ pub fn Resource::from_function(
   tags~ : @set.Set[String] = @set.Set::from_array([]),
   meta? : Map[String, Json],
   annotations? : @types.Annotations,
-  context_read_fn? : async (@context.Context) -> RawResourceValue raise @exceptions.FastMCPError,
+  context_read_fn? : async (@context.Context) -> RawResourceValue raise @exceptions.McpError,
 ) -> Resource {
   Resource::new(
     uri,
@@ -174,7 +174,7 @@ pub fn Resource::from_function(
 /// Read the resource content.
 pub async fn Resource::read(
   self : Resource,
-) -> RawResourceValue raise @exceptions.FastMCPError {
+) -> RawResourceValue raise @exceptions.McpError {
   (self.read_fn)()
 }
 
@@ -198,7 +198,7 @@ pub fn Resource::convert_result(
 pub async fn Resource::read_with(
   self : Resource,
   context : @context.Context,
-) -> RawResourceValue raise @exceptions.FastMCPError {
+) -> RawResourceValue raise @exceptions.McpError {
   match self.context_read_fn {
     Some(read) => read(context)
     None => self.read()
@@ -209,7 +209,7 @@ pub async fn Resource::read_with(
 /// Server entry point for resource reads.
 pub async fn Resource::read_result(
   self : Resource,
-) -> ResourceResult raise @exceptions.FastMCPError {
+) -> ResourceResult raise @exceptions.McpError {
   self.convert_result(self.read())
 }
 

@@ -70,7 +70,7 @@ pub fn ToolResult::new(
   structured_content? : Map[String, Json],
   meta? : Map[String, Json],
   is_error~ : Bool = false,
-) -> ToolResult raise @exceptions.FastMCPError {
+) -> ToolResult raise @exceptions.McpError {
   let content = match content {
     Some(blocks) => blocks
     None =>
@@ -157,10 +157,10 @@ pub(all) struct Tool {
   execution : @types.ToolExecution?
   /// Execution timeout in seconds; `None` applies no timeout.
   timeout : Double?
-  run_fn : async (Map[String, Json]) -> ToolResult raise @exceptions.FastMCPError
+  run_fn : async (Map[String, Json]) -> ToolResult raise @exceptions.McpError
   /// The handler that also takes the request it serves; `None` when the tool
   /// was registered from a function that wants only its arguments.
-  context_run_fn : (async (Map[String, Json], @context.Context) -> ToolResult raise @exceptions.FastMCPError)?
+  context_run_fn : (async (Map[String, Json], @context.Context) -> ToolResult raise @exceptions.McpError)?
 }
 
 ///|
@@ -189,7 +189,7 @@ pub impl @component.Component for Tool with fn get_meta(self) {
 pub fn Tool::new(
   name : String,
   parameters~ : Json,
-  run_fn~ : async (Map[String, Json]) -> ToolResult raise @exceptions.FastMCPError,
+  run_fn~ : async (Map[String, Json]) -> ToolResult raise @exceptions.McpError,
   version? : String,
   title? : String,
   description? : String,
@@ -203,8 +203,8 @@ pub fn Tool::new(
   task_config~ : @tasks.TaskConfig = @tasks.TaskConfig::new(
     mode=@tasks.Forbidden,
   ),
-  context_run_fn? : async (Map[String, Json], @context.Context) -> ToolResult raise @exceptions.FastMCPError,
-) -> Tool raise @exceptions.FastMCPError {
+  context_run_fn? : async (Map[String, Json], @context.Context) -> ToolResult raise @exceptions.McpError,
+) -> Tool raise @exceptions.McpError {
   if !is_valid_tool_name(name) {
     raise @exceptions.Validation(
       "Invalid tool name '\{name}': must be 1-64 characters of letters, digits, underscores and hyphens",
@@ -237,7 +237,7 @@ pub fn Tool::new(
 pub async fn Tool::run(
   self : Tool,
   arguments : Map[String, Json],
-) -> ToolResult raise @exceptions.FastMCPError {
+) -> ToolResult raise @exceptions.McpError {
   (self.run_fn)(arguments)
 }
 
@@ -248,7 +248,7 @@ pub async fn Tool::run_with(
   self : Tool,
   arguments : Map[String, Json],
   context : @context.Context,
-) -> ToolResult raise @exceptions.FastMCPError {
+) -> ToolResult raise @exceptions.McpError {
   match self.context_run_fn {
     Some(run) => run(arguments, context)
     None => self.run(arguments)
@@ -261,7 +261,7 @@ pub async fn Tool::run_with(
 pub async fn Tool::dispatch(
   self : Tool,
   arguments : Map[String, Json],
-) -> ToolResult raise @exceptions.FastMCPError {
+) -> ToolResult raise @exceptions.McpError {
   self.run(arguments)
 }
 
@@ -303,7 +303,7 @@ pub fn Tool::to_mcp_tool(self : Tool) -> @types.Tool {
 pub fn Tool::convert_result(
   self : Tool,
   raw_value : Json,
-) -> ToolResult raise @exceptions.FastMCPError {
+) -> ToolResult raise @exceptions.McpError {
   let content : Array[@types.ContentBlock] = convert_to_content(raw_value) catch {
     _ => raise @exceptions.Tool("Could not convert tool result")
   }

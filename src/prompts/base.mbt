@@ -100,10 +100,10 @@ pub(all) struct Prompt {
   component : @component.ComponentBase
   /// Arguments that can be passed to the prompt.
   arguments : Array[@types.PromptArgument]?
-  render_fn : async (Map[String, Json]) -> RenderedPrompt raise @exceptions.FastMCPError
+  render_fn : async (Map[String, Json]) -> RenderedPrompt raise @exceptions.McpError
   /// The renderer that also takes the request it serves; `None` when the
   /// prompt was registered from a function that wants only its arguments.
-  context_render_fn : (async (Map[String, Json], @context.Context) -> RenderedPrompt raise @exceptions.FastMCPError)?
+  context_render_fn : (async (Map[String, Json], @context.Context) -> RenderedPrompt raise @exceptions.McpError)?
 }
 
 ///|
@@ -130,7 +130,7 @@ pub impl @component.Component for Prompt with fn get_meta(self) {
 /// Register a prompt; `render_fn` renders it with the given arguments.
 pub fn Prompt::new(
   name : String,
-  render_fn~ : async (Map[String, Json]) -> RenderedPrompt raise @exceptions.FastMCPError,
+  render_fn~ : async (Map[String, Json]) -> RenderedPrompt raise @exceptions.McpError,
   version? : String,
   title? : String,
   description? : String,
@@ -138,7 +138,7 @@ pub fn Prompt::new(
   tags~ : @set.Set[String] = @set.Set::from_array([]),
   meta? : Map[String, Json],
   arguments? : Array[@types.PromptArgument],
-  context_render_fn? : async (Map[String, Json], @context.Context) -> RenderedPrompt raise @exceptions.FastMCPError,
+  context_render_fn? : async (Map[String, Json], @context.Context) -> RenderedPrompt raise @exceptions.McpError,
 ) -> Prompt {
   {
     component: @component.ComponentBase::new(
@@ -162,7 +162,7 @@ pub fn Prompt::new(
 pub async fn Prompt::render(
   self : Prompt,
   arguments : Map[String, Json],
-) -> RenderedPrompt raise @exceptions.FastMCPError {
+) -> RenderedPrompt raise @exceptions.McpError {
   (self.render_fn)(arguments)
 }
 
@@ -173,7 +173,7 @@ pub async fn Prompt::render_with(
   self : Prompt,
   arguments : Map[String, Json],
   context : @context.Context,
-) -> RenderedPrompt raise @exceptions.FastMCPError {
+) -> RenderedPrompt raise @exceptions.McpError {
   match self.context_render_fn {
     Some(render) => render(arguments, context)
     None => self.render(arguments)
@@ -208,7 +208,7 @@ pub fn Prompt::convert_result(
 pub async fn Prompt::render_result(
   self : Prompt,
   arguments : Map[String, Json],
-) -> PromptResult raise @exceptions.FastMCPError {
+) -> PromptResult raise @exceptions.McpError {
   self.convert_result(self.render(arguments))
 }
 

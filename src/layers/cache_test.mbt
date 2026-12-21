@@ -14,7 +14,7 @@ fn counting_call(name : String, arguments : Map[String, Json]) -> @layers.Call {
 async fn count_them(
   reached : Array[String],
   call : @layers.Call,
-) -> Json raise @exceptions.FastMCPError {
+) -> Json raise @exceptions.McpError {
   reached.push(call.name)
   if call.name == "boom" {
     raise @exceptions.Tool("the call the test server refuses")
@@ -31,7 +31,7 @@ async test "a repeated call is answered from the cache" {
   for _ in 0..<3 {
     let answer = @layers.chain(layers, call, async fn(
       call,
-    ) -> Json raise @exceptions.FastMCPError {
+    ) -> Json raise @exceptions.McpError {
       count_them(reached, call)
     })
     assert_eq(answer.stringify(), "\"add\"")
@@ -54,7 +54,7 @@ async test "arguments in another order hit the same stored answer" {
     ignore(
       @layers.chain(layers, counting_call("add", arguments), async fn(
         call,
-      ) -> Json raise @exceptions.FastMCPError {
+      ) -> Json raise @exceptions.McpError {
         count_them(reached, call)
       }),
     )
@@ -73,7 +73,7 @@ async test "different arguments are different answers" {
     ignore(
       @layers.chain(layers, counting_call("add", arguments), async fn(
         call,
-      ) -> Json raise @exceptions.FastMCPError {
+      ) -> Json raise @exceptions.McpError {
         count_them(reached, call)
       }),
     )
@@ -86,7 +86,7 @@ async test "different arguments are different answers" {
 /// An answer a failing tool gives, or an ask for client input: the cache must
 /// keep neither.
 #warnings("-unused_async")
-async fn awkward(kind : Int32) -> Json raise @exceptions.FastMCPError {
+async fn awkward(kind : Int32) -> Json raise @exceptions.McpError {
   let no_content : Array[Json] = []
   if kind < 0 {
     raise @exceptions.Tool("a negative kind")
@@ -106,7 +106,7 @@ async test "an error result is not stored" {
   for _ in 0..<2 {
     let answer = @layers.chain(layers, counting_call("add", Map([])), async fn(
       _call,
-    ) -> Json raise @exceptions.FastMCPError {
+    ) -> Json raise @exceptions.McpError {
       reached = reached + 1
       awkward(0)
     })
@@ -125,7 +125,7 @@ async test "an ask for client input is not stored" {
     ignore(
       @layers.chain(layers, counting_call("ask", Map([])), async fn(
         _call,
-      ) -> Json raise @exceptions.FastMCPError {
+      ) -> Json raise @exceptions.McpError {
         reached = reached + 1
         awkward(1)
       }),
@@ -144,7 +144,7 @@ async test "an answer stops being good when its time is up" {
     ignore(
       @layers.chain(layers, counting_call("add", Map([])), async fn(
         call,
-      ) -> Json raise @exceptions.FastMCPError {
+      ) -> Json raise @exceptions.McpError {
         count_them(reached, call)
       }),
     )
@@ -162,7 +162,7 @@ async test "the oldest answer goes when the cache is full" {
     ignore(
       @layers.chain(layers, counting_call(name, Map([])), async fn(
         call,
-      ) -> Json raise @exceptions.FastMCPError {
+      ) -> Json raise @exceptions.McpError {
         count_them(reached, call)
       }),
     )
@@ -188,7 +188,7 @@ async test "one caller's answer is not another's unless the cache is shared" {
       ignore(
         @layers.chain([cache.layer()], call, async fn(
           call,
-        ) -> Json raise @exceptions.FastMCPError {
+        ) -> Json raise @exceptions.McpError {
           count_them(reached, call)
         }),
       )
@@ -214,7 +214,7 @@ async test "a listing is cached too, and a listing call is not" {
     ignore(
       @layers.chain(layers, listing, async fn(
         call,
-      ) -> Json raise @exceptions.FastMCPError {
+      ) -> Json raise @exceptions.McpError {
         count_them(reached, call)
       }),
     )
@@ -231,7 +231,7 @@ async test "the cache takes only the operations it was given" {
     ignore(
       @layers.chain(layers, counting_call("add", Map([])), async fn(
         call,
-      ) -> Json raise @exceptions.FastMCPError {
+      ) -> Json raise @exceptions.McpError {
         count_them(reached, call)
       }),
     )

@@ -1,9 +1,7 @@
 ///|
 /// The answer a test tool gives, or the error it raises when it has no name.
 #warnings("-unused_async")
-async fn answer(
-  name : String,
-) -> @tools.ToolResult raise @exceptions.FastMCPError {
+async fn answer(name : String) -> @tools.ToolResult raise @exceptions.McpError {
   if name.is_empty() {
     raise @exceptions.Tool("a tool with no name")
   }
@@ -14,7 +12,7 @@ async fn answer(
 fn tool(name : String) -> @tools.Tool {
   @tools.Tool::new(name, parameters={ "type": "object" }, run_fn=async fn(
     _arguments,
-  ) -> @tools.ToolResult raise @exceptions.FastMCPError {
+  ) -> @tools.ToolResult raise @exceptions.McpError {
     answer(name)
   }) catch {
     _ => abort("the test tool does not build")

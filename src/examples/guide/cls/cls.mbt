@@ -49,7 +49,7 @@ fn Arithmetic::add(
   self : Arithmetic,
   a : Double,
   b : Double,
-) -> @tools.ToolResult raise @exceptions.FastMCPError {
+) -> @tools.ToolResult raise @exceptions.McpError {
   self.calls = self.calls + 1
   @tools.ToolResult::new(content=[@types.text_block("\{a + b}")])
 }
@@ -59,7 +59,7 @@ fn Arithmetic::greet(
   self : Arithmetic,
   name : String,
   language : String,
-) -> @tools.ToolResult raise @exceptions.FastMCPError {
+) -> @tools.ToolResult raise @exceptions.McpError {
   self.calls = self.calls + 1
   let greeting = if language == "zh" {
     "你好，" + name
@@ -241,7 +241,7 @@ impl @providers.Provider for Counter with fn tools(self) {
       context_run_fn=async fn(
         args,
         context,
-      ) -> @tools.ToolResult raise @exceptions.FastMCPError {
+      ) -> @tools.ToolResult raise @exceptions.McpError {
         let up_to = match args.get("up_to") {
           Some(Number(value, ..)) => value.to_int()
           _ => 3

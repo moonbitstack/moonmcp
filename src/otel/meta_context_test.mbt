@@ -192,7 +192,7 @@ async test "a layer reads the whole _meta object from the call's context" {
     @layers.Layer::new(name="meta", run=async fn(
       call,
       next,
-    ) -> Json raise @exceptions.FastMCPError {
+    ) -> Json raise @exceptions.McpError {
       seen.val = call.context.meta()
       next.then(call)
     }),

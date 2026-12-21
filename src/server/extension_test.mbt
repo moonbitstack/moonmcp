@@ -5,7 +5,7 @@ async fn counted_answer(
   calls : Array[String],
   name : String,
   arguments : Map[String, Json],
-) -> @tools.ToolResult raise @exceptions.FastMCPError {
+) -> @tools.ToolResult raise @exceptions.McpError {
   calls.push(name)
   let n = match arguments.get("n") {
     Some(Number(value, ..)) => value.to_int()
@@ -20,9 +20,7 @@ fn counted_tool(calls : Array[String], name : String) -> @tools.Tool {
   @tools.Tool::new(
     name,
     parameters={ "type": "object", "properties": { "n": { "type": "number" } } },
-    run_fn=async fn(
-      arguments,
-    ) -> @tools.ToolResult raise @exceptions.FastMCPError {
+    run_fn=async fn(arguments) -> @tools.ToolResult raise @exceptions.McpError {
       counted_answer(calls, name, arguments)
     },
   ) catch {

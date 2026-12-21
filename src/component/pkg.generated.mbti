@@ -11,7 +11,7 @@ import {
 }
 
 // Values
-pub fn coerce_version(@json.Json?) -> String? raise @exceptions.FastMCPError
+pub fn coerce_version(@json.Json?) -> String? raise @exceptions.McpError
 
 pub fn get_fastmcp_metadata(Map[String, @json.Json]?) -> FastMCPMeta
 

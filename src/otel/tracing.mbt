@@ -37,10 +37,10 @@ pub fn Tracing::layer(self : Tracing) -> @layers.Layer {
   @layers.Layer::new(name="otel", run=async fn(
     call,
     next,
-  ) -> Json raise @exceptions.FastMCPError {
+  ) -> Json raise @exceptions.McpError {
     let started = (self.now)()
     let span = self.start(call, started)
-    let answer : Result[Json, @exceptions.FastMCPError] = Ok(next.then(call)) catch {
+    let answer : Result[Json, @exceptions.McpError] = Ok(next.then(call)) catch {
       error => Err(error)
     }
     let ended = (self.now)()
@@ -204,7 +204,7 @@ fn request_id_of(call : @layers.Call) -> @trace.Value? {
 ///|
 /// The class of failure, as a backend groups them: one name per kind of refusal
 /// rather than one per message.
-fn error_type(error : @exceptions.FastMCPError) -> String {
+fn error_type(error : @exceptions.McpError) -> String {
   match error {
     @exceptions.Mcp(_) => "protocol_error"
     @exceptions.Validation(_) => "validation_error"

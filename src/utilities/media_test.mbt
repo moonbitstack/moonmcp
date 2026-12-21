@@ -2,7 +2,7 @@
 test "image helper derives mime types" {
   let image = @utilities.Image::new(data=b"pngdata", format="jpg")
   assert_eq(image.mime_type, "image/jpeg")
-  let both_missing : Result[@utilities.Image, @exceptions.FastMCPError] = Ok(
+  let both_missing : Result[@utilities.Image, @exceptions.McpError] = Ok(
     @utilities.Image::new(),
   ) catch {
     e => Err(e)
@@ -77,7 +77,7 @@ test "file helper emits blob content for non-text mime types" {
 ///|
 test "path-only helpers reject on data access" {
   let image = @utilities.Image::new(path="/tmp/img.png")
-  let failed : Result[@types.ContentBlock, @exceptions.FastMCPError] = Ok(
+  let failed : Result[@types.ContentBlock, @exceptions.McpError] = Ok(
     image.to_image_content(),
   ) catch {
     e => Err(e)

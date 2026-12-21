@@ -103,7 +103,7 @@ fn canonical(value : Json) -> String {
 ///|
 /// The rest of the chain, as a layer is handed it.
 pub(all) struct Next {
-  priv run : async (Call) -> Json raise @exceptions.FastMCPError
+  priv run : async (Call) -> Json raise @exceptions.McpError
 }
 
 ///|
@@ -111,7 +111,7 @@ pub(all) struct Next {
 pub async fn Next::then(
   self : Next,
   call : Call,
-) -> Json raise @exceptions.FastMCPError {
+) -> Json raise @exceptions.McpError {
   (self.run)(call)
 }
 
@@ -125,14 +125,14 @@ pub async fn Next::then(
 pub(all) struct Layer {
   /// What the layer calls itself, for a log line or a span.
   name : String
-  priv run : async (Call, Next) -> Json raise @exceptions.FastMCPError
+  priv run : async (Call, Next) -> Json raise @exceptions.McpError
 }
 
 ///|
 /// A layer made of a function.
 pub fn Layer::new(
   name~ : String = "layer",
-  run~ : async (Call, Next) -> Json raise @exceptions.FastMCPError,
+  run~ : async (Call, Next) -> Json raise @exceptions.McpError,
 ) -> Layer {
   { name, run, }
 }
@@ -143,7 +143,7 @@ pub async fn Layer::serve(
   self : Layer,
   call : Call,
   next : Next,
-) -> Json raise @exceptions.FastMCPError {
+) -> Json raise @exceptions.McpError {
   (self.run)(call, next)
 }
 
@@ -153,8 +153,8 @@ pub async fn Layer::serve(
 pub async fn chain(
   layers : Array[Layer],
   call : Call,
-  end : async (Call) -> Json raise @exceptions.FastMCPError,
-) -> Json raise @exceptions.FastMCPError {
+  end : async (Call) -> Json raise @exceptions.McpError,
+) -> Json raise @exceptions.McpError {
   step(layers, 0, call, end)
 }
 
@@ -163,14 +163,14 @@ async fn step(
   layers : Array[Layer],
   index : Int32,
   call : Call,
-  end : async (Call) -> Json raise @exceptions.FastMCPError,
-) -> Json raise @exceptions.FastMCPError {
+  end : async (Call) -> Json raise @exceptions.McpError,
+) -> Json raise @exceptions.McpError {
   if index >= layers.length() {
     return end(call)
   }
   let my = layers[index]
   let next : Next = {
-    run: async fn(reached) -> Json raise @exceptions.FastMCPError {
+    run: async fn(reached) -> Json raise @exceptions.McpError {
       step(layers, index + 1, reached, end)
     },
   }

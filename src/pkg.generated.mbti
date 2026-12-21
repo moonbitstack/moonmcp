@@ -56,8 +56,6 @@ pub using @types {type ElicitResult}
 
 pub using @context {type Facts}
 
-pub using @exceptions {type FastMCPError}
-
 pub using @transforms {type Hidden}
 
 pub using @layers {type Layer}
@@ -65,6 +63,8 @@ pub using @layers {type Layer}
 pub using @client {type Lines}
 
 pub using @providers {type Listing}
+
+pub using @exceptions {type McpError}
 
 pub using @client {type Memory}
 

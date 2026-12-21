@@ -34,7 +34,7 @@ pub using @auth {type Bearer, type Principal, type Challenge}
 pub using @types {type CacheScope, type ElicitResult, text_block}
 
 ///|
-pub using @exceptions {type FastMCPError}
+pub using @exceptions {type McpError}
 
 ///|
 pub using @providers {trait Provider, type Listing}

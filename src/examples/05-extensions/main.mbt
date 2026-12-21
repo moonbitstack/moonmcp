@@ -10,7 +10,7 @@ fn Arithmetic::add(
   self : Arithmetic,
   a : Double,
   b : Double,
-) -> @tools.ToolResult raise @exceptions.FastMCPError {
+) -> @tools.ToolResult raise @exceptions.McpError {
   self.calls = self.calls + 1
   @tools.ToolResult::new(content=[@types.text_block("\{a + b}")])
 }

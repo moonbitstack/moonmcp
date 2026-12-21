@@ -83,7 +83,7 @@ as JSON unless it is a `String`.
 Wire the generator into the build once. In `moon.mod`:
 
 ```
-rule(name: "mcp", command: "moonx moonbitstack/moonmcp/cmd/mcp@0.2.10 -C \"$mod_dir\" \"$input\" -o \"$output\"")
+rule(name: "mcp", command: "moonx moonbitstack/moonmcp/cmd/mcp@0.3.0 -C \"$mod_dir\" \"$input\" -o \"$output\"")
 ```
 
 and in the `moon.pkg` of the package holding the functions:
@@ -166,7 +166,7 @@ fn Arithmetic::add(
   self : Arithmetic,
   a : Double,
   b : Double,
-) -> @moonmcp.ToolResult raise @moonmcp.FastMCPError {
+) -> @moonmcp.ToolResult raise @moonmcp.McpError {
   self.calls = self.calls + 1
   @moonmcp.ToolResult::new(content=[@moonmcp.text_block("\{a + b}")])
 }
@@ -830,7 +830,7 @@ writes the configuration above.
 | `cmd/mcp` | The generator behind `#mcp.tool`, `#mcp.resource` and `#mcp.prompt` |
 | `types` | The wire model: content blocks, tools, prompts, resources, capabilities, results |
 | `tools`, `resources`, `prompts` | The components a server offers |
-| `exceptions` | `FastMCPError` and the MCP error codes it maps to |
+| `exceptions` | `McpError` and the MCP error codes it maps to |
 | `context` | `Context` and `Facts`: what a handler is told about the request it serves |
 | `client` | `Client` and the `Transport` contract, with the in-memory and line transports |
 | `client/http` | The HTTP transport |

@@ -10,9 +10,7 @@ fn limited_call(name : String) -> @layers.Call {
 ///|
 /// The innermost step of a limited chain.
 #warnings("-unused_async")
-async fn serve_limited(
-  call : @layers.Call,
-) -> Json raise @exceptions.FastMCPError {
+async fn serve_limited(call : @layers.Call) -> Json raise @exceptions.McpError {
   if call.name == "boom" {
     raise @exceptions.Tool("the call the test server refuses")
   }
@@ -26,7 +24,7 @@ async fn outcome(layers : Array[@layers.Layer], call : @layers.Call) -> Int32 {
   let mut code : Int32 = 0
   let answer = @layers.chain(layers, call, async fn(
     call,
-  ) -> Json raise @exceptions.FastMCPError {
+  ) -> Json raise @exceptions.McpError {
     serve_limited(call)
   }) catch {
     @exceptions.Mcp(data) => {

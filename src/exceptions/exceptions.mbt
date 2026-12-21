@@ -1,7 +1,7 @@
 ///|
 /// Custom errors for moonmcp, mirroring fastmcp/exceptions.py.
 #derive(Debug, Eq)
-pub(all) suberror FastMCPError {
+pub(all) suberror McpError {
   /// A wire-format protocol error, already carrying a JSON-RPC code.
   Mcp(@types.ErrorData)
   /// Error in validating parameters or return values.
@@ -33,7 +33,7 @@ pub(all) suberror FastMCPError {
 
 ///|
 /// Construct an `InsufficientScope` error with the standard message.
-pub fn insufficient_scope(required_scopes : Array[String]) -> FastMCPError {
+pub fn insufficient_scope(required_scopes : Array[String]) -> McpError {
   let named = if required_scopes.is_empty() {
     "(unknown)"
   } else {
@@ -53,7 +53,7 @@ pub fn insufficient_scope(required_scopes : Array[String]) -> FastMCPError {
 /// upstream survives translation; everything else falls back to
 /// `default_code` (`internal_error` by default).
 pub fn to_mcp_error(
-  exc : FastMCPError,
+  exc : McpError,
   default_code~ : Int32 = @types.internal_error,
 ) -> @types.ErrorData {
   match exc {
@@ -67,8 +67,17 @@ pub fn to_mcp_error(
 }
 
 ///|
+/// Map a moonmcp error to its wire-format JSON-RPC error code.
+pub fn McpError::code(
+  self : McpError,
+  default_code~ : Int32 = @types.internal_error,
+) -> Int32 {
+  to_mcp_error(self, default_code~).code
+}
+
+///|
 /// Render the human-readable message carried by the error.
-pub fn FastMCPError::message(self : FastMCPError) -> String {
+pub fn McpError::message(self : McpError) -> String {
   match self {
     Mcp(data) => data.message
     Validation(message)
@@ -87,15 +96,15 @@ pub fn FastMCPError::message(self : FastMCPError) -> String {
 
 ///|
 /// The message alone, as a person reads it.
-pub impl Show for FastMCPError with fn output(self, logger) {
+pub impl Show for McpError with fn output(self, logger) {
   logger.write_string(self.message())
 }
 
 ///|
-pub extend FastMCPError with Show::{to_string, output}
+pub extend McpError with Show::{to_string, output}
 
 ///|
-pub extend FastMCPError with Debug::{to_repr}
+pub extend McpError with Debug::{to_repr}
 
 ///|
-pub extend FastMCPError with Eq::{not_equal, equal}
+pub extend McpError with Eq::{not_equal, equal}

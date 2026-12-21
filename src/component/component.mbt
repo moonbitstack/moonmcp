@@ -91,7 +91,7 @@ pub fn public_result_meta(meta : Map[String, Json]?) -> Map[String, Json]? {
 ///
 /// Raises `Validation` for non-scalar values or versions containing `@`
 /// (used as the key delimiter).
-pub fn coerce_version(value : Json?) -> String? raise @exceptions.FastMCPError {
+pub fn coerce_version(value : Json?) -> String? raise @exceptions.McpError {
   match value {
     None | Some(Null) => None
     Some(String(v)) => check_version(v)
@@ -114,7 +114,7 @@ pub fn coerce_version(value : Json?) -> String? raise @exceptions.FastMCPError {
 }
 
 ///|
-fn check_version(version : String) -> String? raise @exceptions.FastMCPError {
+fn check_version(version : String) -> String? raise @exceptions.McpError {
   if version.contains("@") {
     raise @exceptions.Validation(
       "Version string cannot contain '@' (used as key delimiter): \{version}",

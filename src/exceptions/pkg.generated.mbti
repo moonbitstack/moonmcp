@@ -7,13 +7,13 @@ import {
 }
 
 // Values
-pub fn insufficient_scope(Array[String]) -> FastMCPError
+pub fn insufficient_scope(Array[String]) -> McpError
 
-pub fn to_mcp_error(FastMCPError, default_code? : Int32) -> @types.ErrorData
+pub fn to_mcp_error(McpError, default_code? : Int32) -> @types.ErrorData
 
 // Errors
 #derive(Eq, @debug.Debug)
-pub(all) suberror FastMCPError {
+pub(all) suberror McpError {
   Mcp(@types.ErrorData)
   Validation(String)
   Resource(String)
@@ -27,13 +27,14 @@ pub(all) suberror FastMCPError {
   Authorisation(String)
   InsufficientScope(required_scopes~ : Array[String], message~ : String)
 }
-pub fn FastMCPError::equal(Self, Self) -> Bool
-pub fn FastMCPError::message(Self) -> String
-pub fn FastMCPError::not_equal(Self, Self) -> Bool
-pub fn FastMCPError::output(Self, &Logger) -> Unit
-pub fn FastMCPError::to_repr(Self) -> @debug.Repr
-pub fn FastMCPError::to_string(Self) -> String
-pub impl Show for FastMCPError
+pub fn McpError::code(Self, default_code? : Int32) -> Int32
+pub fn McpError::equal(Self, Self) -> Bool
+pub fn McpError::message(Self) -> String
+pub fn McpError::not_equal(Self, Self) -> Bool
+pub fn McpError::output(Self, &Logger) -> Unit
+pub fn McpError::to_repr(Self) -> @debug.Repr
+pub fn McpError::to_string(Self) -> String
+pub impl Show for McpError
 
 // Types and methods
 

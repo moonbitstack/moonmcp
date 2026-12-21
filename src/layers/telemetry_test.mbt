@@ -1,9 +1,7 @@
 ///|
 /// The innermost step of a recorded chain.
 #warnings("-unused_async")
-async fn serve_watched(
-  call : @layers.Call,
-) -> Json raise @exceptions.FastMCPError {
+async fn serve_watched(call : @layers.Call) -> Json raise @exceptions.McpError {
   if call.name == "boom" {
     raise @exceptions.Tool("the call the test server refuses")
   }
@@ -22,14 +20,14 @@ async test "every request leaves a span and a count" {
   ignore(
     @layers.chain(layers, watched_call(@layers.CallTool, "add"), async fn(
       call,
-    ) -> Json raise @exceptions.FastMCPError {
+    ) -> Json raise @exceptions.McpError {
       serve_watched(call)
     }),
   )
   ignore(
     @layers.chain(layers, watched_call(@layers.ListTools, ""), async fn(
       call,
-    ) -> Json raise @exceptions.FastMCPError {
+    ) -> Json raise @exceptions.McpError {
       serve_watched(call)
     }),
   )
@@ -51,7 +49,7 @@ async test "a request that raises is counted as a failure and still raises" {
   let layers = [telemetry.layer()]
   let answered = @layers.chain(layers, watched_call(@layers.CallTool, "boom"), async fn(
     call,
-  ) -> Json raise @exceptions.FastMCPError {
+  ) -> Json raise @exceptions.McpError {
     serve_watched(call)
   }) catch {
     @exceptions.Tool(_) => Json::null()
@@ -73,7 +71,7 @@ async test "the recorder keeps the last spans it was given room for" {
     ignore(
       @layers.chain(layers, watched_call(@layers.CallTool, name), async fn(
         call,
-      ) -> Json raise @exceptions.FastMCPError {
+      ) -> Json raise @exceptions.McpError {
         serve_watched(call)
       }),
     )
@@ -93,7 +91,7 @@ async test "every span is handed to the sink" {
   ignore(
     @layers.chain(layers, watched_call(@layers.CallTool, "add"), async fn(
       call,
-    ) -> Json raise @exceptions.FastMCPError {
+    ) -> Json raise @exceptions.McpError {
       serve_watched(call)
     }),
   )
@@ -107,7 +105,7 @@ async test "clearing forgets the record" {
   ignore(
     @layers.chain(layers, watched_call(@layers.CallTool, "add"), async fn(
       call,
-    ) -> Json raise @exceptions.FastMCPError {
+    ) -> Json raise @exceptions.McpError {
       serve_watched(call)
     }),
   )

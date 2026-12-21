@@ -102,6 +102,8 @@ pub fn parse_server_request(@json.Json) -> ServerRequest raise @json.JsonDecodeE
 
 pub let protocol_version_meta_key : String
 
+pub let resource_not_found : Int32
+
 pub fn role_from_wire(String) -> Role?
 
 pub let server_info_meta_key : String

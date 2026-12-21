@@ -327,10 +327,7 @@ pub fn Server::tool_context(
   }
   self.add_tool({
     ..shape,
-    context_run_fn: Some(async fn(
-      args,
-      context,
-    ) raise @exceptions.FastMCPError {
+    context_run_fn: Some(async fn(args, context) raise @exceptions.McpError {
       run(args, context) catch {
         @exceptions.Mcp(data) => raise @exceptions.Mcp(data)
         e => raise @exceptions.Tool(text_of(e))
@@ -360,7 +357,7 @@ pub fn Server::resource_context(
       title?,
       description?,
       mime_type~,
-      context_read_fn=async fn(context) raise @exceptions.FastMCPError {
+      context_read_fn=async fn(context) raise @exceptions.McpError {
         read(context) catch {
           @exceptions.Mcp(data) => raise @exceptions.Mcp(data)
           @exceptions.NotFound(m) => raise @exceptions.NotFound(m)
@@ -395,7 +392,7 @@ pub fn Server::template_context(
     title?,
     description?,
     mime_type~,
-    context_read_fn=async fn(params, context) raise @exceptions.FastMCPError {
+    context_read_fn=async fn(params, context) raise @exceptions.McpError {
       read(params, context) catch {
         @exceptions.Mcp(data) => raise @exceptions.Mcp(data)
         @exceptions.NotFound(m) => raise @exceptions.NotFound(m)
@@ -425,7 +422,7 @@ pub fn Server::prompt_context(
       title?,
       description?,
       arguments~,
-      context_render_fn=async fn(args, context) raise @exceptions.FastMCPError {
+      context_render_fn=async fn(args, context) raise @exceptions.McpError {
         render(args, context) catch {
           @exceptions.Mcp(data) => raise @exceptions.Mcp(data)
           @exceptions.Validation(m) => raise @exceptions.Validation(m)
