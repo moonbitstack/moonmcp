@@ -3,6 +3,7 @@
 import {
   "moonbitstack/moonjrpc",
   "moonbitstack/moonjrpc/peer",
+  "moonbitstack/moonjson",
   "moonbitstack/moonmcp/types",
   "moonbitstack/moonmcp/server",
   "moonbitlang/core/json",
@@ -28,5 +29,6 @@ options(
   targets: {
     "answers_test.mbt": [ "native", "wasm", "js" ],
     "client_test.mbt": [ "native", "wasm", "js" ],
+    "wave8_test.mbt": [ "native", "wasm", "js" ],
   },
 )

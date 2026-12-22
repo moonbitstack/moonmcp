@@ -76,6 +76,33 @@ pub fn Memory::new(@server.Server) -> Self
 pub async fn Memory::tell(Self, @json.Json) -> Unit
 pub impl Transport for Memory
 
+pub struct PostMessage {
+  send_fn : async (@json.Json) -> Unit
+  recv_fn : async () -> @json.Json?
+  answer : @ref.Ref[(async (@json.Json) -> @json.Json?)?]
+}
+pub fn PostMessage::answer_with(Self, async (@json.Json) -> @json.Json?) -> Unit
+pub async fn PostMessage::ask(Self, @json.Json, async (@json.Json) -> Unit) -> @json.Json
+pub async fn PostMessage::close(Self) -> Unit
+pub async fn PostMessage::listen(Self, @json.Json, async (@json.Json) -> Unit) -> Unit
+pub fn PostMessage::new(send~ : async (@json.Json) -> Unit, recv~ : async () -> @json.Json?) -> Self
+pub async fn PostMessage::tell(Self, @json.Json) -> Unit
+pub impl Transport for PostMessage
+
+pub struct Ws {
+  send_text : async (String) -> Unit
+  recv_text : async () -> String?
+  close_fn : async () -> Unit
+  answer : @ref.Ref[(async (@json.Json) -> @json.Json?)?]
+}
+pub fn Ws::answer_with(Self, async (@json.Json) -> @json.Json?) -> Unit
+pub async fn Ws::ask(Self, @json.Json, async (@json.Json) -> Unit) -> @json.Json
+pub async fn Ws::close(Self) -> Unit
+pub async fn Ws::listen(Self, @json.Json, async (@json.Json) -> Unit) -> Unit
+pub fn Ws::new(send~ : async (String) -> Unit, recv~ : async () -> String?, close? : async () -> Unit) -> Self
+pub async fn Ws::tell(Self, @json.Json) -> Unit
+pub impl Transport for Ws
+
 // Type aliases
 
 // Traits

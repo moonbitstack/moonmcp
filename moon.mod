@@ -1,6 +1,6 @@
 name = "moonbitstack/moonmcp"
 
-version = "0.3.0"
+version = "0.3.1"
 
 readme = "README.md"
 
@@ -54,7 +54,6 @@ keywords = [
   "spans",
   "w3c-trace-context",
   "traceparent",
-  "moonbit",
 ]
 
 description = "Model Context Protocol servers and clients for MoonBit."
