@@ -14,9 +14,9 @@
 /// This library never reads a clock of its own; `now` is the caller's, in
 /// nanoseconds from any fixed origin, so a replay can drive a request through a
 /// timeline it chose.
-pub struct Tracing {
-  priv tracer : @trace.Tracer
-  priv now : () -> Int64
+struct Tracing {
+  tracer : @trace.Tracer
+  now : () -> Int64
 }
 
 ///|

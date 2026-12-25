@@ -28,8 +28,8 @@ pub fn extended() -> @moonmcp.Server {
 
 ///|
 /// The arithmetic tools, and how many times they were used.
-pub struct Arithmetic {
-  priv mut calls : Int32
+struct Arithmetic {
+  mut calls : Int32
 }
 
 ///|

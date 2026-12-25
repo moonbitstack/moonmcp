@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonmcp/server"
 
 import {
@@ -43,9 +43,7 @@ pub fn subscription_closed_result(@json.Json) -> @json.Json
 // Errors
 
 // Types and methods
-pub struct Cancellations {
-  // private fields
-}
+type Cancellations
 pub fn Cancellations::add(Self, @json.Json) -> Unit
 pub fn Cancellations::has(Self, @json.Json) -> Bool
 pub fn Cancellations::new() -> Self

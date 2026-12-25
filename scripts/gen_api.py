@@ -63,7 +63,7 @@ def parse_mbti(path):
     while i < len(lines):
         line = lines[i]
         s = line.strip()
-        if not (s.startswith("pub ") or s.startswith("pub(") or s.startswith("pub\t")):
+        if not (s.startswith("pub ") or s.startswith("pub(") or s.startswith("pub\t") or re.match(r"^type\s+[A-Za-z_]\w*(?:\[[^\]]*\])?\s*$", s)):
             i += 1
             continue
         buf = s
@@ -84,11 +84,11 @@ def parse_mbti(path):
     return items
 
 def count_pub_decls(path):
-    """Number of public declarations in an mbti — each begins a line with `pub`."""
+    """Number of public declarations in an mbti — each begins a line with `pub` or bare `type`."""
     n = 0
     for line in read(path).splitlines():
         s = line.strip()
-        if s.startswith("pub ") or s.startswith("pub(") or s.startswith("pub\t"):
+        if s.startswith("pub ") or s.startswith("pub(") or s.startswith("pub\t") or re.match(r"^type\s+[A-Za-z_]\w*(?:\[[^\]]*\])?\s*$", s):
             n += 1
     return n
 
@@ -133,6 +133,8 @@ def classify(buf):
         kind = "error"
     elif "struct" in buf.split()[:2] or "pub(all) struct" in buf:
         kind = "struct"
+    elif buf.startswith("type ") and "=" not in buf:
+        kind = "struct"
     elif "pub(all) enum" in buf or "pub enum" in buf:
         kind = "enum"
     elif "pub let" in buf:
@@ -176,7 +178,7 @@ def parse_source_comments(path):
         if s.startswith("#"):
             i += 1
             continue
-        if s.startswith("pub") or s.startswith("pub("):
+        if s.startswith("pub") or s.startswith("pub(") or s.startswith("struct "):
             # Gather the signature up to its opening brace. A signature already
             # closed on its first line must not swallow the body's braces, or
             # the scan loses every declaration that follows it.
@@ -184,7 +186,7 @@ def parse_source_comments(path):
             j = i
             while ("{" not in sig and " = " not in sig and j + 1 < len(lines)):
                 ns = lines[j + 1].strip()
-                if ns.startswith("//") or ns.startswith("pub"):
+                if ns.startswith("//") or ns.startswith("pub") or ns.startswith("struct "):
                     break
                 j += 1
                 sig += " " + ns

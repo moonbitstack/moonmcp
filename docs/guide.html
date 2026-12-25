@@ -150,8 +150,8 @@ pub fn add_tools(mcp : @moonmcp.Server) -&gt; Unit {
 }</code></pre><button class="copy" type="button">copy</button></div><p class="why">Each capability is one call on the server. This is what the annotations generate, and the form to reach for when a capability is decided at run time.</p></div>
         <div class="variant" data-style="classes"><div class="code"><pre><code class="language-moonbit">///|
 /// The arithmetic tools, and how many times they were used.
-pub struct Arithmetic {
-  priv mut calls : Int32
+struct Arithmetic {
+  mut calls : Int32
 }
 
 ///|

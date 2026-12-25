@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonmcp/context"
 
 import {
@@ -14,9 +14,7 @@ pub fn notification(String, Map[String, @json.Json]) -> @json.Json
 // Errors
 
 // Types and methods
-pub struct Context {
-  // private fields
-}
+type Context
 pub fn Context::claims(Self) -> Map[String, @json.Json]
 pub fn Context::client_capabilities(Self) -> @types.ClientCapabilities?
 pub fn Context::client_info(Self) -> @types.Implementation?

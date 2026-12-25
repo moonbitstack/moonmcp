@@ -25,13 +25,13 @@ pub(all) struct Span {
 /// them to a tracing system of its own. A span is recorded whether the request
 /// was answered or raised, so a failure is counted where it happened rather
 /// than where the client noticed.
-pub struct Telemetry {
-  priv capacity : Int32
-  priv sink : ((Span) -> Unit)?
-  priv mut spans : Array[Span]
-  priv counts : Map[String, Int32]
-  priv mut failures : Int32
-  priv mut total : Int32
+struct Telemetry {
+  capacity : Int32
+  sink : ((Span) -> Unit)?
+  mut spans : Array[Span]
+  counts : Map[String, Int32]
+  mut failures : Int32
+  mut total : Int32
 }
 
 ///|

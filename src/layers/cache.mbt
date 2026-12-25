@@ -4,7 +4,7 @@
 
 ///|
 /// One stored answer and the moment it was made.
-struct Entry {
+priv struct Entry {
   value : Json
   started : @bench.Timestamp
 }
@@ -23,16 +23,16 @@ struct Entry {
 /// FastMCP's cache. `capacity` is how many answers are kept before the oldest
 /// goes; `shared` says whether one caller's answer may be handed to another,
 /// which is only safe when the answer does not depend on who asked.
-pub struct Caching {
-  priv ttl_ms : Int32
-  priv capacity : Int32
-  priv operations : Array[Operation]
-  priv shared : Bool
-  priv entries : Map[String, Entry]
-  priv mut order : Array[String]
-  priv mut head : Int32
-  priv mut hits : Int32
-  priv mut misses : Int32
+struct Caching {
+  ttl_ms : Int32
+  capacity : Int32
+  operations : Array[Operation]
+  shared : Bool
+  entries : Map[String, Entry]
+  mut order : Array[String]
+  mut head : Int32
+  mut hits : Int32
+  mut misses : Int32
 }
 
 ///|

@@ -19,14 +19,14 @@ pub let refused_code : Int32 = -32000
 /// subject the authorisation check named, and everyone unauthenticated shares
 /// one bucket — give `key` to count by a header or a tool instead. `clock`
 /// reads seconds from any fixed origin; the default is the monotonic clock.
-pub struct RateLimiting {
-  priv rate : Int32
-  priv burst : Int32
-  priv operations : Array[Operation]
-  priv key : (Call) -> String
-  priv clock : () -> Double
-  priv buckets : Map[String, @moonward.Bucket]
-  priv mut refused : Int32
+struct RateLimiting {
+  rate : Int32
+  burst : Int32
+  operations : Array[Operation]
+  key : (Call) -> String
+  clock : () -> Double
+  buckets : Map[String, @moonward.Bucket]
+  mut refused : Int32
 }
 
 ///|

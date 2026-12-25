@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonmcp/layers"
 
 import {
@@ -16,9 +16,7 @@ pub let refused_code : Int32
 // Errors
 
 // Types and methods
-pub struct Caching {
-  // private fields
-}
+type Caching
 pub fn Caching::clear(Self) -> Unit
 pub fn Caching::hits(Self) -> Int32
 pub fn Caching::layer(Self) -> Layer
@@ -35,8 +33,6 @@ pub(all) struct Call {
 pub fn Call::fingerprint(Self) -> String
 pub fn Call::new(operation~ : Operation, name~ : String, arguments? : Map[String, @json.Json], context~ : @context.Context) -> Self
 pub fn Call::subject(Self) -> String
-
-type Entry
 
 pub(all) struct Layer {
   name : String
@@ -66,9 +62,7 @@ pub fn Operation::is_list(Self) -> Bool
 pub fn Operation::not_equal(Self, Self) -> Bool
 pub fn Operation::to_repr(Self) -> @debug.Repr
 
-pub struct RateLimiting {
-  // private fields
-}
+type RateLimiting
 pub fn RateLimiting::callers(Self) -> Int32
 pub fn RateLimiting::layer(Self) -> Layer
 pub fn RateLimiting::new(rate? : Int32, burst? : Int32, operations? : Array[Operation], key? : (Call) -> String, clock? : () -> Double) -> Self
@@ -84,9 +78,7 @@ pub(all) struct Span {
 }
 pub fn Span::to_repr(Self) -> @debug.Repr
 
-pub struct Telemetry {
-  // private fields
-}
+type Telemetry
 pub fn Telemetry::clear(Self) -> Unit
 pub fn Telemetry::count(Self, Operation) -> Int32
 pub fn Telemetry::failures(Self) -> Int32

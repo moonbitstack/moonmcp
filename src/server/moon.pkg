@@ -64,6 +64,7 @@ options(
     "docs_page_test.mbt": [ "native", "wasm", "js" ],
     "extension_test.mbt": [ "native", "wasm", "js" ],
     "legacy_test.mbt": [ "native", "wasm", "js" ],
+    "log_test.mbt": [ "native" ],
     "server_test.mbt": [ "native", "wasm", "js" ],
     "stream_test.mbt": [ "native", "wasm", "js" ],
   },

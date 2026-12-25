@@ -52,8 +52,8 @@ pub fn Principal::has_scope(self : Principal, scope : String) -> Bool {
 /// fetched from the issuer, an opaque token looked up in a table. `own` takes
 /// the whole decision, so this library never has an opinion about how a token
 /// is judged, only about what happens when it is not.
-pub struct Bearer {
-  priv check : (String) -> Result[Principal, String]
+struct Bearer {
+  check : (String) -> Result[Principal, String]
 }
 
 ///|

@@ -66,12 +66,12 @@ pub fn Facts::new(
 ///
 /// A `Context` is passed by the framework with every request; a handler called
 /// straight from a program gets `Context::quiet`, whose reports go nowhere.
-pub struct Context {
-  priv facts : Facts
-  priv emit : async (Json) -> Unit
-  priv gone : () -> Bool
-  priv logger : @moonlog.Logger?
-  priv level : () -> @types.LoggingLevel?
+struct Context {
+  facts : Facts
+  emit : async (Json) -> Unit
+  gone : () -> Bool
+  logger : @moonlog.Logger?
+  level : () -> @types.LoggingLevel?
 }
 
 ///|

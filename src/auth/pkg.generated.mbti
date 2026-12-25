@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonmcp/auth"
 
 import {
@@ -52,9 +52,7 @@ pub(all) suberror Refused {
 }
 
 // Types and methods
-pub struct Bearer {
-  // private fields
-}
+type Bearer
 pub fn Bearer::check(Self, String) -> Result[Principal, String]
 pub fn Bearer::hmac(secret~ : String, alg? : @jwt.Alg, issuer? : String, audience? : Array[String], leeway? : Int64, clock? : () -> Int64) -> Self
 pub fn Bearer::own(check~ : (String) -> Result[Principal, String]) -> Self

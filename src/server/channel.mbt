@@ -53,9 +53,9 @@ pub fn Channel::quiet() -> Channel {
 /// The notification names a request the client already sent, so a transport
 /// keeps this beside its read loop: the loop records, the running requests
 /// ask.
-pub struct Cancellations {
-  priv ids : Map[String, Unit]
-  priv hooks : Map[String, () -> Unit]
+struct Cancellations {
+  ids : Map[String, Unit]
+  hooks : Map[String, () -> Unit]
 }
 
 ///|

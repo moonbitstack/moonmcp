@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonmcp/otel"
 
 import {
@@ -11,9 +11,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct Tracing {
-  // private fields
-}
+type Tracing
 pub fn Tracing::layer(Self) -> @layers.Layer
 pub fn Tracing::new(tracer~ : @trace.Tracer, now~ : () -> Int64) -> Self
 

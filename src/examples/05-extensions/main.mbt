@@ -1,8 +1,8 @@
 ///|
 /// A set of arithmetic tools kept in one object: the work in its methods, the
 /// state in its fields, the registration in one `impl`.
-pub struct Arithmetic {
-  priv mut calls : Int32
+struct Arithmetic {
+  mut calls : Int32
 }
 
 ///|
