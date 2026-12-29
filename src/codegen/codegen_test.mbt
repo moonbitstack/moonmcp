@@ -1,6 +1,6 @@
 ///|
 fn generate(source : String) -> String raise {
-  @gen.render(Mcp::{ }, [("tools.mbt", source)])
+  @gen.render(@codegen.generator(), [("tools.mbt", source)])
 }
 
 ///|

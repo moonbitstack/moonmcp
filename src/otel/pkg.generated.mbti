@@ -3,6 +3,7 @@ package "moonbitstack/moonmcp/otel"
 
 import {
   "moonbitstack/moonmcp/layers",
+  "moonbitstack/moontel/meter",
   "moonbitstack/moontel/trace",
 }
 
@@ -11,6 +12,14 @@ import {
 // Errors
 
 // Types and methods
+pub struct McpMetrics {
+  calls : @meter.Counter
+  errors : @meter.Counter
+  duration_ms : @meter.Histogram
+}
+pub fn McpMetrics::new(@meter.Meter) -> Self raise @meter.Refused
+pub fn McpMetrics::record(Self, operation~ : String, duration_ms~ : Double, failed~ : Bool, at? : Int64, context? : @trace.TraceContext) -> Unit
+
 type Tracing
 pub fn Tracing::layer(Self) -> @layers.Layer
 pub fn Tracing::new(tracer~ : @trace.Tracer, now~ : () -> Int64) -> Self

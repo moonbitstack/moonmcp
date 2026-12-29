@@ -37,9 +37,7 @@ pub impl Transport for Ws with fn ask(
           "WebSocket closed before reply",
         )
       Some(raw) => {
-        let parsed = @moonjson.loads(raw, @moonjson.strict) catch {
-          _ => continue
-        }
+        let parsed = @moonjson.loads(raw) catch { _ => continue }
         if @server.method_of(parsed) is Some(_) {
           if @server.request_id_of(parsed) is Some(_) {
             match self.answer.val {
@@ -80,9 +78,7 @@ pub impl Transport for Ws with fn listen(
     match (self.recv_text)() {
       None => break
       Some(raw) => {
-        let parsed = @moonjson.loads(raw, @moonjson.strict) catch {
-          _ => continue
-        }
+        let parsed = @moonjson.loads(raw) catch { _ => continue }
         on_notification(parsed)
       }
     }

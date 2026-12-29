@@ -18,6 +18,14 @@ pub fn client_request_frame(RequestId, ClientRequest) -> @json.Json
 
 pub fn core_result_types() -> Array[String]
 
+pub fn[T] decode_elicit_outcome(ElicitResult, (Map[String, @json.Json]) -> T raise @json.JsonDecodeError) -> ElicitOutcome[T] raise @json.JsonDecodeError
+
+pub fn elicit_form_params(String, Map[String, @json.Json], meta? : Map[String, @json.Json]) -> ElicitRequestParams
+
+pub fn elicit_mode_from_wire(String) -> ElicitMode?
+
+pub fn elicit_url_params(String, String, String) -> ElicitRequestParams
+
 pub fn handshake_protocol_versions() -> Array[String]
 
 pub let internal_error : Int32
@@ -364,6 +372,23 @@ pub impl @json.FromJson for DiscoverResult
 pub impl @json.ToJson for DiscoverResult
 
 #derive(Eq, @debug.Debug)
+pub(all) enum ElicitMode {
+  Form
+  Url
+}
+pub fn ElicitMode::equal(Self, Self) -> Bool
+pub fn ElicitMode::not_equal(Self, Self) -> Bool
+pub fn ElicitMode::to_repr(Self) -> @debug.Repr
+pub fn ElicitMode::to_wire(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ElicitOutcome[T] {
+  Accepted(T)
+  Declined
+  Cancelled
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) struct ElicitRequestParams {
   message : String
   requested_schema : Map[String, @json.Json]?
@@ -394,6 +419,21 @@ pub fn ElicitResult::to_json(Self) -> @json.Json
 pub fn ElicitResult::to_repr(Self) -> @debug.Repr
 pub impl @json.FromJson for ElicitResult
 pub impl @json.ToJson for ElicitResult
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ElicitUrlParams {
+  message : String
+  url : String
+  elicitation_id : String
+  meta : Map[String, @json.Json]?
+}
+pub fn ElicitUrlParams::equal(Self, Self) -> Bool
+pub fn ElicitUrlParams::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn ElicitUrlParams::not_equal(Self, Self) -> Bool
+pub fn ElicitUrlParams::to_json(Self) -> @json.Json
+pub fn ElicitUrlParams::to_repr(Self) -> @debug.Repr
+pub impl @json.FromJson for ElicitUrlParams
+pub impl @json.ToJson for ElicitUrlParams
 
 #derive(Eq, @debug.Debug)
 pub(all) struct EmptyResult {

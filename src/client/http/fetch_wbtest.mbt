@@ -93,10 +93,7 @@ async test "Http::with_transport streams SSE notifications, server requests via 
   let mock = @moonfetch.MockTransport::new(req => {
     match req.body {
       Bytes(raw) => {
-        let parsed = @moonjson.loads(
-          @utf8.decode_lossy(raw[:]),
-          @moonjson.strict,
-        )
+        let parsed = @moonjson.loads(@utf8.decode_lossy(raw[:]))
         if is_reply(parsed) {
           posted_answers.push(parsed)
           return mock_response(202, "Accepted", [], "")

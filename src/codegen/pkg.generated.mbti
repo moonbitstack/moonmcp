@@ -1,0 +1,36 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonmcp/codegen"
+
+import {
+  "moonbitlang/parser/attribute",
+  "moonbitstack/moonast/attr",
+  "moonbitstack/moonast/gen",
+  "moonbitstack/moonast/quote",
+}
+
+// Values
+pub fn at(@attribute.Attribute, String) -> String
+
+pub fn generator() -> Mcp
+
+pub fn is_context_param(String) -> Bool
+
+pub fn params_of(Array[@gen.Param], String, String) -> (String, String, String, Bool) raise
+
+pub fn quoted(String) -> String
+
+pub fn spec(String, String) -> @attr.Spec
+
+pub fn statement(@attribute.Attribute, String, Array[@gen.Param], String?, String) -> String raise
+
+// Errors
+
+// Types and methods
+pub struct Mcp {
+  _unit : Unit
+}
+pub impl @gen.Generator for Mcp
+
+// Type aliases
+
+// Traits

@@ -5,9 +5,13 @@ supported_targets = "+native"
 import {
   "moonbitstack/moonmcp/auth",
   "moonbitstack/moonbase/base64",
+  "moonbitstack/mooncred/dpop",
+  "moonbitstack/mooncred/jwk",
+  "moonbitstack/mooncred/jwt",
   "moonbitstack/mooncrypt/asn1",
   "moonbitstack/mooncrypt/curve",
   "moonbitstack/mooncrypt/sign/ecdsa",
+  "moonbitstack/mooncrypt/spec",
   "moonbitlang/async",
   "moonbitlang/async/http" @net,
   "moonbitlang/core/encoding/utf8",

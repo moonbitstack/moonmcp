@@ -20,7 +20,7 @@ pub async fn Server::serve_ws(
     match recv() {
       None => break
       Some(raw) => {
-        let parsed = @moonjson.loads(raw, @moonjson.strict) catch {
+        let parsed = @moonjson.loads(raw) catch {
           _ => {
             send(
               @moonjson.dumps({

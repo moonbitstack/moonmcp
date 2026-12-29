@@ -13,6 +13,8 @@ import {
   "moonbitstack/moonmcp/transforms",
   "moonbitstack/moonmcp/layers",
   "moonbitstack/moonlog",
+  "moonbitstack/moonmodel",
+  "moonbitstack/moondi",
   "moonbitstack/moonschema",
   "moonbitstack/moonasgi",
   "moonbitstack/moonbase/base64",

@@ -94,7 +94,7 @@ async fn read_body(client : @net.Client) -> String raise @auth.Refused {
 ///|
 /// `reply` read as JSON.
 pub fn json_of(reply : Reply) -> Json raise @auth.Refused {
-  @moonjson.loads(reply.body, @moonjson.strict) catch {
+  @moonjson.loads(reply.body) catch {
     _ => raise @auth.Refused(message="the reply is not JSON: \{reply.body}")
   }
 }

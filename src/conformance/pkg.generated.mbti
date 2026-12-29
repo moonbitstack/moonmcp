@@ -1,0 +1,28 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonmcp/conformance"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub let conformance_versions : Array[String]
+
+pub async fn run_suite() -> Array[CheckResult]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct CheckResult {
+  name : String
+  passed : Bool
+  detail : String
+}
+pub fn CheckResult::equal(Self, Self) -> Bool
+pub fn CheckResult::not_equal(Self, Self) -> Bool
+pub fn CheckResult::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits

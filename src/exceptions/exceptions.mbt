@@ -107,4 +107,28 @@ pub extend McpError with Show::{to_string, output}
 pub extend McpError with Debug::{to_repr}
 
 ///|
+pub impl @moonward.ErrorClassified for McpError with fn error_class(self) -> @moonward.ErrorClass {
+  match self {
+    Mcp(data) =>
+      if data.code == -32000 {
+        Exceeded
+      } else if data.code == @types.invalid_params ||
+        data.code == @types.invalid_request ||
+        data.code == @types.parse_error {
+        Refused
+      } else {
+        Broken
+      }
+    Validation(_)
+    | InvalidSignature(_)
+    | NotFound(_)
+    | Disabled(_)
+    | ResourceSecurity(_)
+    | Authorisation(_)
+    | InsufficientScope(..) => Refused
+    Resource(_) | Tool(_) | Prompt(_) | Client(_) => Broken
+  }
+}
+
+///|
 pub extend McpError with Eq::{not_equal, equal}

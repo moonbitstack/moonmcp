@@ -50,9 +50,7 @@ pub async fn Server::serve_lines(
       if line.is_empty() {
         continue
       }
-      let message : Json? = Some(@moonjson.loads(line, @moonjson.strict)) catch {
-        _ => None
-      }
+      let message : Json? = Some(@moonjson.loads(line)) catch { _ => None }
       match message {
         None => {
           let text = @moonjson.dumps(

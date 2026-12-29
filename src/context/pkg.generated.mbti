@@ -19,6 +19,7 @@ pub fn Context::claims(Self) -> Map[String, @json.Json]
 pub fn Context::client_capabilities(Self) -> @types.ClientCapabilities?
 pub fn Context::client_info(Self) -> @types.Implementation?
 pub async fn Context::debug(Self, String) -> Unit
+pub async fn Context::elicit(Self, async (@json.Json) -> @json.Json, @types.ElicitRequestParams) -> @types.ElicitResult
 pub async fn Context::error(Self, String) -> Unit
 pub fn Context::facts(Self) -> Facts
 pub fn Context::header(Self, String) -> String?
@@ -26,10 +27,12 @@ pub fn Context::headers(Self) -> Map[String, String]
 pub async fn Context::info(Self, String) -> Unit
 pub fn Context::input_responses(Self) -> Map[String, @json.Json]
 pub fn Context::is_cancelled(Self) -> Bool
+pub async fn Context::list_roots(Self, async (@json.Json) -> @json.Json) -> Array[@types.Root]
 pub async fn Context::log(Self, level~ : @types.LoggingLevel, message~ : String, logger? : String, data? : @json.Json) -> Unit
 pub fn Context::logger(Self) -> @moonlog.Logger?
 pub fn Context::meta(Self) -> Map[String, @json.Json]
 pub fn Context::new(facts~ : Facts, emit? : async (@json.Json) -> Unit, gone? : () -> Bool, logger? : @moonlog.Logger, level? : () -> @types.LoggingLevel?) -> Self
+pub fn Context::on_cancel(Self, () -> Unit) -> Bool
 pub fn Context::operation(Self) -> String
 pub fn Context::progress_token(Self) -> @json.Json?
 pub fn Context::protocol_version(Self) -> String
@@ -37,6 +40,7 @@ pub fn Context::quiet() -> Self
 pub async fn Context::report_progress(Self, progress~ : Double, total? : Double, message? : String) -> Unit
 pub fn Context::request_id(Self) -> @json.Json
 pub fn Context::request_state(Self) -> String?
+pub async fn Context::sample(Self, async (@json.Json) -> @json.Json, @types.CreateMessageRequestParams) -> @types.CreateMessageResult
 pub fn Context::subject(Self) -> String?
 pub async fn Context::warning(Self, String) -> Unit
 

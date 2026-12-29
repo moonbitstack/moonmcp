@@ -10,6 +10,7 @@ import {
   "moonbitstack/moonmcp/auth",
   "moonbitstack/moonmcp/context",
   "moonbitstack/moonmcp/docs",
+  "moonbitstack/moonmcp/exceptions",
   "moonbitstack/moonmcp/layers",
   "moonbitstack/moonmcp/prompts",
   "moonbitstack/moonmcp/providers",
@@ -17,6 +18,7 @@ import {
   "moonbitstack/moonmcp/tools",
   "moonbitstack/moonmcp/transforms",
   "moonbitstack/moonmcp/types",
+  "moonbitstack/moonmodel",
 }
 
 // Values
@@ -28,15 +30,29 @@ pub fn[T : @json.FromJson] decode(Map[String, @json.Json], String) -> T raise @j
 
 pub fn[T : @json.FromJson] decode_option(Map[String, @json.Json], String) -> T? raise @json.JsonDecodeError
 
+pub fn format_event_id(String, Int64) -> String
+
+pub fn legacy_endpoint_event(String, String) -> String
+
 pub fn list_changed_notification(String) -> @json.Json
 
 pub fn method_of(@json.Json) -> String?
 
 pub fn params_of(@json.Json) -> Map[String, @json.Json]
 
+pub fn parse_event_id(String) -> (String, Int64)?
+
+pub let protected_resource_path : String
+
 pub fn request_id_of(@json.Json) -> @json.Json?
 
 pub fn resource_updated_notification(String) -> @json.Json
+
+pub async fn serve_protected_resource(ProtectedResourceMetadata, async (@spec.Event) -> Unit) -> Unit
+
+pub let session_header : String
+
+pub fn sse_event_frame(String, @json.Json) -> String
 
 pub fn subscription_closed_result(@json.Json) -> @json.Json
 
@@ -60,6 +76,38 @@ pub(all) struct Channel {
 }
 pub fn Channel::new(emit~ : async (@json.Json) -> Unit, headers~ : Map[String, String], gone~ : () -> Bool, subject? : String, claims? : Map[String, @json.Json], asks? : Bool) -> Self
 pub fn Channel::quiet() -> Self
+
+type MemoryEventStore
+pub fn MemoryEventStore::append(Self, String, @json.Json) -> String
+pub fn MemoryEventStore::clear_stream(Self, String) -> Unit
+pub fn MemoryEventStore::events_after(Self, String) -> (String, Array[StoredEvent])?
+pub fn MemoryEventStore::len(Self) -> Int32
+pub fn MemoryEventStore::new(capacity? : Int32) -> Self
+pub impl EventStore for MemoryEventStore
+
+type MemorySessionStore
+pub fn MemorySessionStore::create(Self, String, Int64) -> Session
+pub fn MemorySessionStore::delete(Self, String) -> Bool
+pub fn MemorySessionStore::evict_expired(Self, Int64) -> Int32
+pub fn MemorySessionStore::get(Self, String, Int64) -> Session?
+pub fn MemorySessionStore::len(Self) -> Int32
+pub fn MemorySessionStore::new(idle_timeout_ms? : Int64) -> Self
+pub fn MemorySessionStore::touch(Self, String, Int64) -> Bool
+pub impl SessionStore for MemorySessionStore
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ProtectedResourceMetadata {
+  resource : String
+  authorization_servers : Array[String]
+  scopes_supported : Array[String]
+  bearer_methods_supported : Array[String]
+  dpop_signing_alg_values_supported : Array[String]
+}
+pub fn ProtectedResourceMetadata::equal(Self, Self) -> Bool
+pub fn ProtectedResourceMetadata::new(resource~ : String, authorization_servers~ : Array[String], scopes_supported? : Array[String], bearer_methods_supported? : Array[String], dpop_signing_alg_values_supported? : Array[String]) -> Self
+pub fn ProtectedResourceMetadata::not_equal(Self, Self) -> Bool
+pub fn ProtectedResourceMetadata::to_json(Self) -> @json.Json
+pub fn ProtectedResourceMetadata::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Scope {
@@ -85,6 +133,8 @@ pub fn Server::add_template(Self, @resources.ResourceTemplate) -> Unit
 pub fn Server::add_tool(Self, @tools.Tool) -> Unit
 pub fn Server::add_transform(Self, &@transforms.Transform) -> Unit
 pub fn Server::completion(Self, async (@types.CompleteRequestParams, @context.Context) -> @types.Completion) -> Unit
+pub async fn[T] Server::elicit_form(Self, Channel, String, @moonmodel.Model, (Map[String, @json.Json]) -> T raise @json.JsonDecodeError) -> @types.ElicitOutcome[T] raise @exceptions.McpError
+pub async fn Server::elicit_url(Self, Channel, String, url~ : String, elicitation_id~ : String) -> @types.ElicitResult raise @exceptions.McpError
 pub async fn Server::handle(Self, @json.Json) -> @json.Json?
 pub async fn Server::handle_with(Self, @json.Json, channel~ : Channel) -> @json.Json?
 pub fn Server::log_to(Self, logger~ : @moonlog.Logger) -> Unit
@@ -112,6 +162,41 @@ pub fn Server::tool(Self, String, async (Map[String, @json.Json]) -> @json.Json,
 pub fn Server::tool_context(Self, String, async (Map[String, @json.Json], @context.Context) -> @tools.ToolResult, input_schema? : @json.Json, title? : String, description? : String, output_schema? : @json.Json, annotations? : @types.ToolAnnotations) -> Unit
 pub fn Server::use_layer(Self, @layers.Layer) -> Unit
 
+#derive(Eq, @debug.Debug)
+pub(all) struct Session {
+  id : String
+  protocol_version : String
+  created_at_ms : Int64
+  mut last_seen_ms : Int64
+  mut active : Bool
+}
+pub fn Session::equal(Self, Self) -> Bool
+pub fn Session::not_equal(Self, Self) -> Bool
+pub fn Session::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct StoredEvent {
+  stream_id : String
+  event_id : String
+  seq : Int64
+  payload : @json.Json
+}
+pub fn StoredEvent::equal(Self, Self) -> Bool
+pub fn StoredEvent::not_equal(Self, Self) -> Bool
+pub fn StoredEvent::to_repr(Self) -> @debug.Repr
+
 // Type aliases
 
 // Traits
+pub(open) trait EventStore {
+  async fn store(Self, String, @json.Json) -> String
+  async fn replay(Self, String, async (StoredEvent) -> Unit) -> String?
+}
+
+pub(open) trait SessionStore {
+  fn create(Self, String, Int64) -> Session
+  fn get(Self, String, Int64) -> Session?
+  fn touch(Self, String, Int64) -> Bool
+  fn delete(Self, String) -> Bool
+  fn evict_expired(Self, Int64) -> Int32
+}

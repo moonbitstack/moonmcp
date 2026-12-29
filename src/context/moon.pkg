@@ -1,6 +1,7 @@
 // The request context handed to tools, resources and prompts: the facts of the
 // request, progress reports, log messages and cancellation.
 import {
+  "moonbitlang/core/json",
   "moonbitstack/moonmcp/types",
   "moonbitstack/moonlog",
   "moonbitstack/moonjson",

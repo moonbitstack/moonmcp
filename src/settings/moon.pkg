@@ -1,6 +1,7 @@
 import {
   "moonbitlang/core/env",
   "moonbitlang/core/string",
+  "moonbitstack/moonknob",
   "moonbitstack/moonmcp/types",
 }
 

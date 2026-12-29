@@ -110,9 +110,7 @@ async fn Http::exchange_via_transport(
   for frame in parse_sse_frames(response.body) {
     self.remember_frame(frame)
     guard frame.data is Some(text) else { continue }
-    let parsed : Json? = Some(@moonjson.loads(text, @moonjson.strict)) catch {
-      _ => None
-    }
+    let parsed : Json? = Some(@moonjson.loads(text)) catch { _ => None }
     guard parsed is Some(msg) else { continue }
     if is_reply(msg) {
       return { status, challenge, reply: msg, }
@@ -158,9 +156,7 @@ async fn Http::reopen_via_transport(
   for frame in parse_sse_frames(response.body) {
     self.remember_frame(frame)
     guard frame.data is Some(text) else { continue }
-    let parsed : Json? = Some(@moonjson.loads(text, @moonjson.strict)) catch {
-      _ => None
-    }
+    let parsed : Json? = Some(@moonjson.loads(text)) catch { _ => None }
     guard parsed is Some(msg) else { continue }
     if is_reply(msg) {
       return { status: 200, challenge: None, reply: msg, }
@@ -214,9 +210,7 @@ async fn Http::listen_via_transport(
   }
   for frame in parse_sse_frames(response.body) {
     guard frame.data is Some(text) else { continue }
-    let parsed : Json? = Some(@moonjson.loads(text, @moonjson.strict)) catch {
-      _ => None
-    }
+    let parsed : Json? = Some(@moonjson.loads(text)) catch { _ => None }
     guard parsed is Some(msg) else { continue }
     if is_reply(msg) {
       return

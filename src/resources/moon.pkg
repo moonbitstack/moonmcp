@@ -8,6 +8,7 @@ import {
   "moonbitstack/moonmcp/context",
   "moonbitstack/moonmcp/exceptions",
   "moonbitstack/moonmcp/types",
+  "moonbitstack/moonurl/template",
 }
 
 import {

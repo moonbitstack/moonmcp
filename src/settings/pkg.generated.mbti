@@ -3,6 +3,7 @@ package "moonbitstack/moonmcp/settings"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonknob",
   "moonbitstack/moonmcp/types",
 }
 
@@ -95,6 +96,7 @@ pub fn Settings::equal(Self, Self) -> Bool
 pub fn Settings::from_env() -> Self
 pub fn Settings::new() -> Self
 pub fn Settings::not_equal(Self, Self) -> Bool
+pub fn Settings::schema() -> @moonknob.KnobSchema
 pub fn Settings::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)

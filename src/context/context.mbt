@@ -302,6 +302,60 @@ pub async fn Context::error(self : Context, message : String) -> Unit {
 }
 
 ///|
+/// Invoke `callback` immediately when the request has already been cancelled.
+/// Returns `true` if cancellation had already occurred.
+pub fn Context::on_cancel(self : Context, callback : () -> Unit) -> Bool {
+  if (self.gone)() {
+    callback()
+    true
+  } else {
+    false
+  }
+}
+
+///|
+/// Ask the connected client to sample a message using `sampling/createMessage`.
+pub async fn Context::sample(
+  self : Context,
+  ask : async (Json) -> Json,
+  params : @types.CreateMessageRequestParams,
+) -> @types.CreateMessageResult {
+  ignore(self)
+  let reply = ask({
+    "method": Json::string(@types.method_sampling_create_message),
+    "params": params.to_json(),
+  })
+  @json.from_json(reply)
+}
+
+///|
+/// Ask the connected client for user input using `elicitation/create`.
+pub async fn Context::elicit(
+  self : Context,
+  ask : async (Json) -> Json,
+  params : @types.ElicitRequestParams,
+) -> @types.ElicitResult {
+  ignore(self)
+  let reply = ask({
+    "method": Json::string(@types.method_elicitation_create),
+    "params": params.to_json(),
+  })
+  @json.from_json(reply)
+}
+
+///|
+/// Ask the connected client for its workspace roots using `roots/list`.
+pub async fn Context::list_roots(
+  self : Context,
+  ask : async (Json) -> Json,
+) -> Array[@types.Root] {
+  ignore(self)
+  let reply = ask({ "method": Json::string(@types.method_roots_list) })
+  let parsed : @types.ListRootsResult = @json.from_json(reply)
+  parsed.roots
+}
+
+///|
 /// One notification message, framed as the wire carries it.
 pub fn notification(operation : String, params : Map[String, Json]) -> Json {
   {

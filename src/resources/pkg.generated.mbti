@@ -9,6 +9,7 @@ import {
   "moonbitstack/moonmcp/context",
   "moonbitstack/moonmcp/exceptions",
   "moonbitstack/moonmcp/types",
+  "moonbitstack/moonurl/template",
 }
 
 // Values
@@ -17,6 +18,8 @@ pub fn contains_path_traversal(String) -> Bool
 pub fn convert_raw_to_resource_result(RawResourceValue, mime_type? : String, meta? : Map[String, @json.Json]) -> ResourceResult
 
 pub fn encode_literal(String) -> String
+
+pub fn expand_rfc6570(String, Map[String, @json.Json]) -> String raise @template.Refused
 
 pub fn expand_uri_template(String, Map[String, @json.Json]) -> String
 
@@ -27,6 +30,8 @@ pub fn extract_query_params(String) -> Array[String]
 pub fn forward_uri(String, Map[String, @json.Json], String) -> String
 
 pub fn is_absolute_path(String) -> Bool
+
+pub fn match_rfc6570(String, String) -> Map[String, String]?
 
 pub fn match_uri_template(String, String, list_params? : Array[String], segments? : Array[TemplateSegment]) -> Map[String, @json.Json]?
 

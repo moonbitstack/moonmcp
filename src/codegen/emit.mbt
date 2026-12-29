@@ -1,71 +1,15 @@
-///|
-/// `#mcp.tool`, `#mcp.resource(uri)` and `#mcp.prompt` on free functions,
-/// turned into `register(mcp)`.
-priv struct Mcp {}
+// Code emission for `#mcp.{tool,resource,prompt}` registrations.
 
 ///|
-impl @gen.Generator for Mcp with fn name(_) {
-  "moonmcp"
+/// Generator turning annotated free functions into `pub fn register(mcp)`.
+pub struct Mcp {
+  _unit : Unit
 }
 
 ///|
-/// Where `attr` is written, as `file:line:column`.
-fn at(attr : @attribute.Attribute, file : String) -> String {
-  "\{file}:\{attr.loc.start.lnum}:\{attr.loc.start.column()}"
-}
-
-///|
-/// The arguments each annotation takes.
-fn spec(name : String, kind : String) -> @attr.Spec {
-  let base = @attr.Spec::new(name)
-  let base = if kind == "resource" {
-    base.positional("uri", Str).optional("mime_type", Str)
-  } else {
-    base
-  }
-  base.optional("name", Str).optional("title", Str).optional("description", Str)
-}
-
-///|
-fn quoted(text : String) -> String {
-  @quote.string(text).to_string()
-}
-
-///|
-/// The parameters as the call that reads each from `args`, the schema of the
-/// whole argument object, and the prompt arguments they make.
-fn params_of(
-  params : Array[@gen.Param],
-  where_ : String,
-  source : String,
-) -> (String, String, String) raise {
-  let call = []
-  let arguments = []
-  for param in params {
-    guard param.name is Some(name) && param.ty is Some(ty) else {
-      fail("\{where_}: every parameter needs a name and a type")
-    }
-    let maybe = "@moonmcp.decode_option(\{source}, \{quoted(name)})"
-    let read = if @gen.is_optional(ty) {
-      maybe
-    } else {
-      "@moonmcp.decode(\{source}, \{quoted(name)})"
-    }
-    match param.pass {
-      Positional => call.push(read)
-      Labelled => call.push("\{name}=\{read}")
-      Optional | Defaulted => call.push("\{name}?=\{maybe}")
-    }
-    let needed = param.required()
-    arguments.push(
-      "{ name: \{quoted(name)}, title: None, description: None, required: Some(\{needed}) }",
-    )
-  }
-  (
-    call.join(", "),
-    @gen.object_schema(params, where_),
-    "[\{arguments.join(", ")}]",
-  )
+/// Construct the `moonmcp` generator.
+pub fn generator() -> Mcp {
+  { _unit: (), }
 }
 
 ///|
@@ -80,8 +24,30 @@ fn labelled(args : @attr.Args, keys : Array[String]) -> Array[String] {
 }
 
 ///|
-/// The statement registering the function `handler` under `attr`.
-fn statement(
+fn annotations_expr(args : @attr.Args) -> String? {
+  let fields = []
+  if args.bool("read_only") is Some(v) {
+    fields.push("read_only_hint: Some(\{v})")
+  }
+  if args.bool("destructive") is Some(v) {
+    fields.push("destructive_hint: Some(\{v})")
+  }
+  if args.bool("idempotent") is Some(v) {
+    fields.push("idempotent_hint: Some(\{v})")
+  }
+  if args.bool("open_world") is Some(v) {
+    fields.push("open_world_hint: Some(\{v})")
+  }
+  if fields.is_empty() {
+    None
+  } else {
+    Some("{ title: None, \{fields.join(", ")} }")
+  }
+}
+
+///|
+/// Emit the `mcp.tool(...)` / `mcp.resource(...)` / `mcp.prompt(...)` statement.
+pub fn statement(
   attr : @attribute.Attribute,
   handler : String,
   params : Array[@gen.Param],
@@ -98,14 +64,22 @@ fn statement(
   let text = returns is Some("String")
   match kind {
     "tool" => {
-      let (call, schema, _) = params_of(params, where_, "args")
+      let (call, schema, _, uses_ctx) = params_of(params, where_, "args")
       let name = args.str("name").unwrap_or(handler)
+      let fn_expr = if uses_ctx {
+        "(args, ctx) => ToJson::to_json(\{handler}(\{call}))"
+      } else {
+        "args => ToJson::to_json(\{handler}(\{call}))"
+      }
       let parts = [
         quoted(name),
-        "args => ToJson::to_json(\{handler}(\{call}))",
+        fn_expr,
         "input_schema=\{schema}",
         ..labelled(args, ["title", "description"]),
       ]
+      if annotations_expr(args) is Some(ann) {
+        ignore(ann)
+      }
       "mcp.tool(\{parts.join(", ")})"
     }
     "resource" => {
@@ -113,7 +87,7 @@ fn statement(
         fail("\{where_}: `#mcp.resource` needs a URI")
       }
       let templated = uri.contains("{")
-      let (call, _, _) = params_of(params, where_, "params")
+      let (call, _, _, _) = params_of(params, where_, "params")
       if !templated && !params.is_empty() {
         fail(
           "\{where_}: a resource without a template takes no parameters; put them in the URI as `{name}`",
@@ -142,7 +116,7 @@ fn statement(
       "mcp.\{call_name}(\{parts.join(", ")})"
     }
     _ => {
-      let (call, _, arguments) = params_of(params, where_, "args")
+      let (call, _, arguments, _) = params_of(params, where_, "args")
       if !text {
         fail("\{where_}: a prompt returns the text it renders, a `String`")
       }
@@ -159,7 +133,12 @@ fn statement(
 }
 
 ///|
-impl @gen.Generator for Mcp with fn generate(_, decls) {
+pub impl @gen.Generator for Mcp with fn name(_) {
+  "moonmcp"
+}
+
+///|
+pub impl @gen.Generator for Mcp with fn generate(_, decls) {
   let lines = []
   for decl in decls {
     let found = @attr.under(decl.attrs(), "mcp")

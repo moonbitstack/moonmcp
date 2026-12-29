@@ -1,4 +1,4 @@
 ///|
-async fn main {
-  @cli.run(Mcp::{ }, @env.args()[1:])
+fn main {
+  @cli.run(@codegen.generator(), @env.args())
 }

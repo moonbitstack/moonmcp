@@ -2,12 +2,16 @@
 package "moonbitstack/moonmcp/providers"
 
 import {
+  "moonbitlang/core/json",
+  "moonbitstack/moonmcp/exceptions",
   "moonbitstack/moonmcp/prompts",
   "moonbitstack/moonmcp/resources",
   "moonbitstack/moonmcp/tools",
+  "moonbitstack/moonmcp/types",
 }
 
 // Values
+pub fn proxy_tool(@types.Tool, async (String, Map[String, @json.Json]) -> @types.CallToolResult raise @exceptions.McpError) -> @tools.Tool raise @exceptions.McpError
 
 // Errors
 
@@ -24,6 +28,19 @@ pub fn Listing::resources(Self) -> Array[@resources.Resource]
 pub fn Listing::templates(Self) -> Array[@resources.ResourceTemplate]
 pub fn Listing::tools(Self) -> Array[@tools.Tool]
 pub impl Provider for Listing
+
+pub struct ProxyProvider {
+  tools_list : Array[@tools.Tool]
+  resources_list : Array[@resources.Resource]
+  templates_list : Array[@resources.ResourceTemplate]
+  prompts_list : Array[@prompts.Prompt]
+}
+pub fn ProxyProvider::new(tools? : Array[@tools.Tool], resources? : Array[@resources.Resource], templates? : Array[@resources.ResourceTemplate], prompts? : Array[@prompts.Prompt]) -> Self
+pub fn ProxyProvider::prompts(Self) -> Array[@prompts.Prompt]
+pub fn ProxyProvider::resources(Self) -> Array[@resources.Resource]
+pub fn ProxyProvider::templates(Self) -> Array[@resources.ResourceTemplate]
+pub fn ProxyProvider::tools(Self) -> Array[@tools.Tool]
+pub impl Provider for ProxyProvider
 
 // Type aliases
 

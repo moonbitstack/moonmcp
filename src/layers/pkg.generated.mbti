@@ -4,8 +4,10 @@ package "moonbitstack/moonmcp/layers"
 import {
   "moonbitlang/core/debug",
   "moonbitlang/core/json",
+  "moonbitstack/moonkart",
   "moonbitstack/moonmcp/context",
   "moonbitstack/moonmcp/exceptions",
+  "moonbitstack/moonward",
 }
 
 // Values
@@ -33,6 +35,18 @@ pub(all) struct Call {
 pub fn Call::fingerprint(Self) -> String
 pub fn Call::new(operation~ : Operation, name~ : String, arguments? : Map[String, @json.Json], context~ : @context.Context) -> Self
 pub fn Call::subject(Self) -> String
+
+type ConcurrencyLimit
+pub fn ConcurrencyLimit::flying(Self) -> Int32
+pub fn ConcurrencyLimit::layer(Self) -> Layer
+pub fn ConcurrencyLimit::new(limiter? : @moonward.Limiter, operations? : Array[Operation]) -> Self
+pub fn ConcurrencyLimit::rejected(Self) -> Int32
+
+type KartCache
+pub fn KartCache::layer(Self) -> Layer
+pub fn KartCache::new(cap? : Int64, ttl_ns? : Int64, operations? : Array[Operation], shared? : Bool) -> Self
+pub fn KartCache::size(Self) -> Int64
+pub fn KartCache::stats(Self) -> @moonkart.CacheStats
 
 pub(all) struct Layer {
   name : String

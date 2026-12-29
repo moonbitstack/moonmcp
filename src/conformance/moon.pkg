@@ -1,0 +1,16 @@
+import {
+  "moonbitstack/moonmcp/client",
+  "moonbitstack/moonmcp/server",
+  "moonbitstack/moonmcp/types",
+}
+
+import {
+  "moonbitlang/async",
+  "moonbitstack/moonmcp/conformance",
+} for "test"
+
+warnings = "-unused_package"
+
+options(
+  targets: { "suite_test.mbt": [ "native", "wasm", "js" ] },
+)

@@ -4,6 +4,7 @@ package "moonbitstack/moonmcp/exceptions"
 import {
   "moonbitlang/core/debug",
   "moonbitstack/moonmcp/types",
+  "moonbitstack/moonward",
 }
 
 // Values
@@ -35,6 +36,7 @@ pub fn McpError::output(Self, &Logger) -> Unit
 pub fn McpError::to_repr(Self) -> @debug.Repr
 pub fn McpError::to_string(Self) -> String
 pub impl Show for McpError
+pub impl @moonward.ErrorClassified for McpError
 
 // Types and methods
 
