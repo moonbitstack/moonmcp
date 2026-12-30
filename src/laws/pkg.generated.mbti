@@ -2,9 +2,19 @@
 package "moonbitstack/moonmcp/laws"
 
 // Values
+pub fn cap_intersection_sound(Bool, Bool) -> Bool
+
 pub fn clamp_page_limit(Int32) -> Int32
 
+pub fn clamp_page_limit_idempotent(Int32) -> Bool
+
+pub fn clamp_progress(Int64, Int64) -> Int64
+
 pub fn dpop_fresh(Int64, Int64, Int64) -> Bool
+
+pub fn dpop_fresh_symmetric(Int64, Int64, Int64) -> Bool
+
+pub fn dpop_rejects_negative_age(Int64, Int64, Int64) -> Bool
 
 pub fn era_is_disjoint(Int32) -> Bool
 
@@ -13,6 +23,8 @@ pub fn era_rank(Int32) -> Int32
 pub fn fresh_session_alive(Int64, Int64) -> Bool
 
 pub fn is_jsonrpc_server_error(Int32) -> Bool
+
+pub fn negotiated_cap(Bool, Bool) -> Bool
 
 pub fn next_event_seq(Int64) -> Int64
 
@@ -23,6 +35,8 @@ pub fn replay_excludes_last_seen(Int64) -> Bool
 pub fn ring_dropped(Int32, Int32) -> Int32
 
 pub fn scope_reflexive(Int32) -> Bool
+
+pub fn scope_transitive(Int32, Int32, Int32) -> Bool
 
 pub fn scope_within(Int32, Int32) -> Bool
 
